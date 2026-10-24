@@ -1,0 +1,56 @@
+BUILD test_wifi_mqtt: ASan/UBSan, leak detection disabled (host ptrace limitation)
+PASS MQTT 3.1.1 golden bytes, big-endian packet IDs, DUP/QoS and bounded malformed packets
+PASS 1 stations: association + MQTT CONNECT/SUBSCRIBE + simultaneous node-specific protobuf/PUBACK
+PASS 4 stations: association + MQTT CONNECT/SUBSCRIBE + simultaneous node-specific protobuf/PUBACK
+PASS 8 stations: association + MQTT CONNECT/SUBSCRIBE + simultaneous node-specific protobuf/PUBACK
+PASS 16 stations: association + MQTT CONNECT/SUBSCRIBE + simultaneous node-specific protobuf/PUBACK
+PASS 32 stations: association + MQTT CONNECT/SUBSCRIBE + simultaneous node-specific protobuf/PUBACK
+PASS deterministic replay with private Wi-Fi and MQTT state
+PASS MAC ACK is not PUBACK; missing PUBACK reconnects and redelivers DUP with stable ID, isolated from peer
+PASS per-station rate/PER and independent degradation/recovery
+PASS upstream broker outage preserves distinction from Wi-Fi MAC delivery
+PASS QoS 1 outbox backpressure reaches MCU and recovers after missing response
+PASS PINGREQ/PINGRESP and keepalive response timeout
+PASS missed beacons disconnect stations and AP recovery reassociates clients
+PASS AP association capacity, explicit rejection, retry and recovery
+PASS staggered hidden-node overlap collides; visible stations defer
+PASS live range/ODR change waits for first fresh gyro, then permits independent slower-gyro reuse
+PASS internal DSP diagnostic retained locally without masquerading as original MQTT Data_2
+PASS subscribed MQTT Config routed to one MCU, real I2C configuration and MCU protobuf ACK returned
+PASS sleep notice/drain, sensor suspend, reassociation/MQTT resubscribe and deferred retained Config after wake
+BUILD test_radio_power: ASan/UBSan, leak detection disabled (host ptrace limitation)
+PASS analytical microsecond DIFS + airtime + SIFS + ACK; receiver delivery precedes completion
+PASS lost ACK retries, receiver deduplication, terminal failure observable by MCU
+PASS simultaneous four-node collision, retry bound, no index-priority winner
+PASS deterministic seeded contention and four-node eventual delivery
+PASS busy-medium freezes remaining backoff slots and requires a new DIFS
+PASS TX admission overflow, bounded concentrator backpressure and recovery
+PASS queue deadline and downlink PHY airtime/loss/config ACK; exported trace
+PASS sleeping node receives broker-retained original protobuf after wake; retained time ignored
+PASS source timing: three spaced notices, 3 s settle, 1 s sleep, 5 s ready; sensor suspend and node isolation
+PASS fresh fleet restores serialized config, RTC clock, timing and sleep deadline from disk
+PASS corruption/truncation rejected without output mutation; persistence I/O failure enters explicit FAULT
+PASS pre-rename write failure preserves previous durable checkpoint
+PASS corrupted retained-command CRC rejected before writing a new checkpoint
+PASS repeated ConfigAck, 4 s drain + 5 s ready gate; duplicate config does not restart transport
+BUILD checkpoint_restart: ASan/UBSan, leak detection disabled (host ptrace limitation)
+PASS process A: atomic checkpoint saved during sensor-suspended sleep
+PASS process B: configuration/clock restored; actual I2C reinitialization; fresh DSP/radio queues
+BUILD separate NEBULA_MAX_NODES=4 profile
+PASS MQTT 3.1.1 golden bytes, big-endian packet IDs, DUP/QoS and bounded malformed packets
+PASS 1 stations: association + MQTT CONNECT/SUBSCRIBE + simultaneous node-specific protobuf/PUBACK
+PASS 4 stations: association + MQTT CONNECT/SUBSCRIBE + simultaneous node-specific protobuf/PUBACK
+PASS deterministic replay with private Wi-Fi and MQTT state
+PASS MAC ACK is not PUBACK; missing PUBACK reconnects and redelivers DUP with stable ID, isolated from peer
+PASS per-station rate/PER and independent degradation/recovery
+PASS upstream broker outage preserves distinction from Wi-Fi MAC delivery
+PASS QoS 1 outbox backpressure reaches MCU and recovers after missing response
+PASS PINGREQ/PINGRESP and keepalive response timeout
+PASS missed beacons disconnect stations and AP recovery reassociates clients
+PASS AP association capacity, explicit rejection, retry and recovery
+PASS staggered hidden-node overlap collides; visible stations defer
+PASS live range/ODR change waits for first fresh gyro, then permits independent slower-gyro reuse
+PASS internal DSP diagnostic retained locally without masquerading as original MQTT Data_2
+PASS subscribed MQTT Config routed to one MCU, real I2C configuration and MCU protobuf ACK returned
+PASS sleep notice/drain, sensor suspend, reassociation/MQTT resubscribe and deferred retained Config after wake
+PASS network/radio/persistence ASan/UBSan and independent capacity=4 build

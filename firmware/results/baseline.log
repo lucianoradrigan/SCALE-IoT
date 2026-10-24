@@ -1,0 +1,9 @@
+make: Entering directory '/tmp/nebula-v02-baseline'
+cc -Iinclude -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Itests src/bmi270_min.c src/fw_app.c src/fw_packets.c src/nebulaedge_features.c src/fw_control.c tests/mock_hal.c tests/test_fw.c -o tests/test_fw -lm
+cc -Iinclude -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Itests src/bmi270_min.c src/fw_app.c src/fw_packets.c src/nebulaedge_features.c src/fw_control.c tests/mock_hal.c tests/test_config.c -o tests/test_config -lm
+./tests/test_fw
+PASS: CRC, chip ID, init, DRDY, I2C fault, conversion, 2048-window DSP, sample and feature frames
+samples=2048 features=1 features_RMS=9.98527 m/s2
+./tests/test_config
+PASS: I2C runtime ODR/range/filter, config versions, error recovery, DSP controls, mailbox/ACK, telemetry pacing
+make: Leaving directory '/tmp/nebula-v02-baseline'

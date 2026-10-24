@@ -1,0 +1,4 @@
+PASS private bounded queues, sender/protobuf identity, stable lease, round-robin fairness, upstream dedup and epoch/CRC rejection
+PASS four-node real acquisition -> concentrator; no early virtual PUBACK; external completion -> node ACK; targeted unchanged Config downlink
+PASS 32 independent full queues, bounded overflow and round-robin draining without starvation
+PASS SD -> virtual radio -> concentrator -> upstream PUBACK -> virtual PUBACK -> durable SD retirement; no early deletion

@@ -1,0 +1,9 @@
+operation,node_id,virtual_us,mcu_sleep_us,bmi_suspend_us,bmi_configuration_us,radio_sleep_us,reads,mcu_energy_j,sensor_energy_j,radio_energy_j,total_energy_j,energy_profile,calibrated
+continuous,1,6000000,0,0,0,0,9587,0.012,0.007398,0.060322058,0.079720058,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+continuous,2,6000000,0,0,0,0,9584,0.012,0.007398,0.06032406,0.07972206,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+continuous,3,6000000,0,0,0,0,9585,0.012,0.007398,0.060323346,0.079721346,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+continuous,4,6000000,0,0,0,0,9586,0.012,0.007398,0.060322266,0.079720266,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+duty,1,6000000,5965890,5965890,0,5965890,14,0.000208032059,7.9642737e-05,0.000746306,0.001033980796,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+duty,2,6000000,5959263,5959263,0,5959263,29,0.0002211329753,8.77720779e-05,0.000857258,0.0011661630532,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+duty,3,6000000,5959009,5959009,0,5959009,27,0.0002216351079,8.80836597e-05,0.000832418,0.0011421367676,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+duty,4,6000000,5963199,5963199,0,5963199,17,0.0002133518969,8.29437867e-05,0.000791376,0.0010876716836,datasheet-sleep-v1-active-synthetic-uncalibrated,0

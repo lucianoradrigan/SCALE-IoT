@@ -1,0 +1,5 @@
+PASS six-axis C regressor: seeded repeatability, independent acceleration and angular-rate outputs
+PASS physical units -> range/saturation -> 12 exact I2C bytes -> MCU signed decoding and SI conversion -> C protobuf
+PASS independent range changes, sign/saturation, protobuf finite-input/capacity/malformed-input contracts
+PASS bounded protobuf malformed-input stress and physical regressor cadence independent of sensor ODR
+PASS default protobuf profile: two independent nodes run real DSP and emit node-specific MCU protobuf

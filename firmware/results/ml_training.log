@@ -1,0 +1,60 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792718260.933768       4 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792718261.977384       4 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+epoch=1 validation_loss=1.134141
+epoch=21 validation_loss=0.067367
+epoch=41 validation_loss=0.057024
+epoch=61 validation_loss=0.050266
+epoch=81 validation_loss=0.044815
+epoch=101 validation_loss=0.046149
+Saved artifact at '/tmp/tmp62elj_7j'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 20), dtype=tf.float32, name='features')
+Output Type:
+  List[TensorSpec(shape=(None, 1), dtype=tf.float32, name=None), TensorSpec(shape=(None, 3), dtype=tf.float32, name=None)]
+Captures:
+  138473265770768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  138473265771344: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  138473265773072: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  138473265772880: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  138473265774224: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  138473265774032: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  138473265772688: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  138473265770960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+/home/seven/post_doc/paper_federative/.venv-tf/lib/python3.11/site-packages/tensorflow/lite/python/convert.py:846: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+fully_quantize: 0, inference_type: 6, input_inference_type: FLOAT32, output_inference_type: FLOAT32
+/home/seven/post_doc/paper_federative/.venv-tf/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+{
+  "model_bytes": 6328,
+  "parameter_count": 1268,
+  "tflite_test_accuracy": 1.0,
+  "tflite_severity_mae": 0.04393484195073446,
+  "keras_test_accuracy": 1.0,
+  "keras_severity_mae": 0.04444120451807976,
+  "keras_tflite_probability_max_abs": 0.0039061903953552246,
+  "confusion_matrix": [
+    [
+      40,
+      0,
+      0
+    ],
+    [
+      0,
+      40,
+      0
+    ],
+    [
+      0,
+      0,
+      40
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "policy_extension": {
+    "schema": "specs/mcu_policy.proto",
+    "version": 1,
+    "config_field": 20,
+    "ack_fields": [
+      6,
+      7,
+      8
+    ]
+  },
+  "verification": {
+    "full_tests": "passed; results/protobuf_sleep_full_tests.log",
+    "python_policy_and_negative_responses": "passed; results/protobuf_policy_tests.log",
+    "asan_ubsan": "passed; results/protobuf_sleep_sanitizers.log; leak detection disabled",
+    "esp32_s3_build": "passed, not flashed; results/protobuf_sleep_esp32_build.log",
+    "binding_regeneration": "byte-identical",
+    "original_source_integrity": "132 original and 29 v0.2 archived files byte-identical"
+  },
+  "energy": {
+    "profile": "specs/energy_profile_datasheet_sleep.json",
+    "calibrated": false,
+    "sleep_reference_power_w": 2.94e-05,
+    "active_mcu_radio": "synthetic",
+    "scenario": "results/policy_sleep_scenario.csv"
+  },
+  "esp32_image": {
+    "bytes": 260464,
+    "sha256": "53da97f97c88e8ebfac9c7c41edc9493434b1445e6975869028d08601c1f35fb"
+  },
+  "limitations": [
+    "ESP32 target is a continuous virtual-sensor functional fixture; physical deep sleep not validated",
+    "Physical BMI270 init upload and bus power-mode delays absent",
+    "No real MQTT broker or physical Wi-Fi used in these tests",
+    "Board, FPGA and bridge power not measured"
+  ]
+}

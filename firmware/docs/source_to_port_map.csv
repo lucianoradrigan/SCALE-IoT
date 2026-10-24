@@ -1,0 +1,19 @@
+source_path,function,decision,reason,new_file,test
+esp32/components/bmi270/bmi270.c,bmi270_init;acc_conf;gyr_conf;bmi270_read,reimplemented,portable HAL; virtual boot profile; same units/register encoding,components/mcu/acquisition/bmi270_min.c,test_fw;test_config;test_p0
+esp32/components/nebulaedge_features/nebulaedge_features.c,features_extract,retained,same arithmetic and order; private FFT workspace,components/mcu/dsp/nebulaedge_features.c,compare_features_python.py;test_p0
+esp32/main/main.c,vTaskCollectInertial,reimplemented,"separate acquisition, ODR and raw publication; no FreeRTOS",components/mcu/coordinator/fw_app.c;platforms/host/radio.c,test_config;test_p0
+esp32/components/nebulaedge_i2c/nebulaedge_i2c.c,i2c_device_read;i2c_device_write,reimplemented,"transactional host adapter, not electrical I2C",platforms/host/hal_host.c,test_p0
+esp32/main/main.c,configuration processing;send_config_ack,reimplemented,monotone versions; internal bounded control encoding,components/mcu/protocol/fw_control.c;platforms/host/radio.c,test_config;test_p0
+esp32/main/power.c,deep_sleep_if_needed,reference-only,host sleep after MAC delivery is an approximation; firmware config pending,platforms/host/fleet.c,test_p0
+esp32/main/infer.c;esp32/main/model_runner.cc,infer_*;model_runner_*,excluded,no validated RV32 model/backend,components/mcu/inference/ml_backend.c,test_p0
+esp32/components/nebulaedge_mqtt/nebulaedge_mqtt.c,mqtt_send_data;mqtt_recv_config,reference-only,move MQTT to future external bridge,not implemented,T14 pending
+esp32/components/nebulaedge_proto_schema/schema.proto,Config;ConfigAck;Data_2,reference-only,preserve external schema; internal wire is different,reference/schema_orig.proto,gateway parity pending
+ml/features.py,extract,retained,numerical golden reference,reference/features_orig.py,compare_features_python.py
+"esp32/components/{bme688,bmm350,fxl6408,nebulaedge_ble,nebulaedge_wifi,nebulaedge_sdstorage,nebulaedge_config_store}",peripheral services,excluded,outside P0 profile,none,not applicable
+esp32/main/main.c,configuration response loop;send_config_ack;config_has_changed,reimplemented,idempotent duplicate ACK and time sync before version checks,components/mcu/protocol/config_service.c;components/mcu/instrumentation/device_clock.c,test_services;test_gateway_codec.py
+esp32/main/power.c,deep_sleep_if_needed,reimplemented,portable send-window policy and notice;sensor suspend;retained config CRC,components/mcu/coordinator/power_policy.c;components/mcu/protocol/config_service.c,test_services
+esp32/components/nebulaedge_mqtt/nebulaedge_mqtt.c;esp32/main/protocols.c,mqtt_recv_config,reimplemented,retained timestamp protection and offline protobuf routing,tools/mqtt_bridge/gateway_codec.py;components/mcu/protocol/config_service.c,test_gateway_codec.py;test_services
+raspberry/server/codec.py;schema_pb2.py,DataCodec;Config;ConfigAck;Data_2,retained,original codec used read-only for cross-validation;generated schema copied unchanged,tools/mqtt_bridge/schema_pb2.py;tools/mqtt_bridge/gateway_codec.py,test_gateway_codec.py
+esp32/main/main.c;esp32/components/nebulaedge_proto_schema/schema.proto,vTaskCollectInertial;data_2__pack,reimplemented,bounded C serialization of actual MCU-converted six-axis data,components/mcu/protocol/fw_protobuf.c;components/mcu/coordinator/fw_app.c,test_inertial_pipeline;test_gateway_codec.py
+esp32/main/main.c;esp32/main/protocols.c,Config unpack;send_config_ack,reimplemented,original protobuf received and acknowledged inside MCU C,components/mcu/protocol/fw_protobuf.c;components/mcu/protocol/config_service.c,test_gateway_codec.py
+new physical source,no original regressor,new,synthetic six-axis AR and vibration or physical trace playback with independent timing,components/signal_source/inertial_regressor.c,test_inertial_pipeline;test_regressor_reference.py

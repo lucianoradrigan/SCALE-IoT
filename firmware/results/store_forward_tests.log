@@ -1,0 +1,9 @@
+cc -Iinclude -Imodels -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Ihost src/fw_sd_spool.c src/fw_communications.c src/fw_sd_record.c src/fw_sd_spi.c src/mcu_controller.c src/wifi_station.c src/mqtt_session.c src/virtual_medium.c src/checkpoint.c src/bmi270_profile.c src/fw_protobuf.c src/energy_model.c src/device_clock.c src/config_service.c src/power_policy.c src/radio_link.c src/acquisition.c src/bmi270_min.c src/fw_app.c src/fw_packets.c src/nebulaedge_features.c src/fw_control.c host/store_forward.c host/sd_spi_model.c host/sd_node.c models/inertial_regressor.c host/sensor.c host/radio.c host/hal_host.c host/fleet.c host/checkpoint_file.c host/network.c tests/test_store_forward.c -o tests/test_store_forward -lm
+./tests/test_store_forward
+PASS protobuf scheduled capture with radio OFF: sensor/DSP MCU remains active, SD bytes replay unchanged, PUBACK retires record and peer remains independent
+PASS broker outage and lost PUBACK preserve records; bounded upload window closes radio and later retry succeeds (at-least-once)
+PASS PUBACK plus failed SD retirement preserves recoverable metadata; radio closes, remount/retry completes without false deletion
+PASS SD-only policy, full-card backpressure pauses capture without overwrite, unavailable media and incompatible policy rejection
+PASS persistent SD FIFO after driver/RAM reset, CRC metadata, ring reuse and node identity binding
+PYTHONDONTWRITEBYTECODE=1 /home/seven/asl/.venv/bin/python tests/test_store_forward.py
+PASS Python v1/v2 live, SD-only and store-forward -> MCU C over virtual QoS1; active policy matches; unsafe v1 and unsupported v3 rejected

@@ -1,0 +1,4 @@
+cc -Iinclude -Imodels -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Ihost src/bmi270_profile.c src/fw_protobuf.c src/energy_model.c src/device_clock.c src/config_service.c src/power_policy.c src/radio_link.c src/acquisition.c src/bmi270_min.c src/fw_app.c src/fw_packets.c src/nebulaedge_features.c src/fw_control.c models/inertial_regressor.c host/sensor.c host/radio.c host/hal_host.c host/fleet.c host/scenario.c -o host/scenario -lm
+/home/seven/post_doc/FPGA/nebula-fpga-testbench/results/one_node.csv
+/home/seven/post_doc/FPGA/nebula-fpga-testbench/results/two_nodes.csv
+/home/seven/post_doc/FPGA/nebula-fpga-testbench/results/four_nodes_loss.csv

@@ -1,0 +1,10 @@
+./tests/test_fleet_gateway
+PASS private bounded queues, sender/protobuf identity, stable lease, round-robin fairness, upstream dedup and epoch/CRC rejection
+PASS four-node real acquisition -> concentrator; no early virtual PUBACK; external completion -> node ACK; targeted unchanged Config downlink
+PASS 32 independent full queues, bounded overflow and round-robin draining without starvation
+PASS SD -> virtual radio -> concentrator -> upstream PUBACK -> virtual PUBACK -> durable SD retirement; no early deletion
+PYTHONDONTWRITEBYTECODE=1 /home/seven/asl/.venv/bin/python tests/test_mqtt_uplink.py
+PASS full TFLM + private SD nodes -> internal concentrator -> MQTT stream; gateway-selected store-forward and inference results
+PASS byte-fragmented bridge framing; four actual MCU nodes -> one MQTT client -> protobuf decoding; targeted Config -> actual MCU ACK
+PASS lost broker PUBACK/disconnect: same leased publication retries with DUP and no premature node acknowledgement
+LIMIT: TCP bind/connect unavailable in sandbox; broker is a minimal MQTT protocol fixture over socketpair, not Mosquitto

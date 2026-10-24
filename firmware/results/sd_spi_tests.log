@@ -1,0 +1,8 @@
+make: Entering directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench'
+cc -Iinclude -Imodels -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Ihost src/fw_sd_record.c src/fw_sd_spi.c src/mcu_controller.c src/wifi_station.c src/mqtt_session.c src/virtual_medium.c src/checkpoint.c src/bmi270_profile.c src/fw_protobuf.c src/energy_model.c src/device_clock.c src/config_service.c src/power_policy.c src/radio_link.c src/acquisition.c src/bmi270_min.c src/fw_app.c src/fw_packets.c src/nebulaedge_features.c src/fw_control.c host/sd_spi_model.c host/sd_node.c models/inertial_regressor.c host/sensor.c host/radio.c host/hal_host.c host/fleet.c host/checkpoint_file.c host/network.c tests/test_sd_spi.c -o tests/test_sd_spi -lm
+./tests/test_sd_spi
+PASS SPI mode-0 SDHC init, CRC vectors, 512-byte I/O, bounds, CRC failure atomic output, write protection, busy timeout and independent cards
+PASS actual sensor -> MCU Data2 protobuf -> SPI sector record -> verified readback; media corruption and command CRC errors
+PASS absent card bounded initialization; committed sectors survive power cycle; unfinished write is not reported complete
+PASS coordinator SD sync-before-sleep, optional power gate, no asleep SPI traffic, wake reinit and blocked sleep on stuck write
+make: Leaving directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench'

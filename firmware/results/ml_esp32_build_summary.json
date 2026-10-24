@@ -1,0 +1,14 @@
+{
+  "target": "ESP32-S3",
+  "idf_version": "6.0.2",
+  "toolchain": "xtensa-esp-elf esp-15.2.0_20251204",
+  "model_bytes": 6328,
+  "model_sha256": "0ca8b5f243504b7943b003493890235c29086b2000904ca5163434d23de67385",
+  "firmware_image": "build/esp32/nebula_sensor_inference.bin",
+  "firmware_bytes": 258736,
+  "firmware_sha256": "7e553f379259a63515ec29ecca81579cdded33cfba2b4bac574ff1d5c348c0d1",
+  "exact_model_offset_in_image": 44592,
+  "status": "COMPILED_AND_LINKED_NOT_FLASHED",
+  "sensor_backend": "on-chip transactional virtual BMI270, external physical I2C not used",
+  "limits": "No board execution, ESP32 latency/current, physical sensor, radio or MQTT transport measurement"
+}

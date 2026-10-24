@@ -1,0 +1,6 @@
+cc -Iinclude -Imodels -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Ihost src/fleet_gateway.c src/fw_sd_spool.c src/fw_communications.c src/fw_sd_record.c src/fw_sd_spi.c src/mcu_controller.c src/wifi_station.c src/mqtt_session.c src/virtual_medium.c src/checkpoint.c src/bmi270_profile.c src/fw_protobuf.c src/energy_model.c src/device_clock.c src/config_service.c src/power_policy.c src/radio_link.c src/acquisition.c src/bmi270_min.c src/fw_app.c src/fw_packets.c src/nebulaedge_features.c src/fw_control.c host/store_forward.c host/sd_spi_model.c host/sd_node.c models/inertial_regressor.c host/sensor.c host/radio.c host/hal_host.c host/fleet.c host/checkpoint_file.c host/network.c tests/test_fleet_gateway.c -o tests/test_fleet_gateway -lm
+./tests/test_fleet_gateway
+PASS private bounded queues, sender/protobuf identity, stable lease, round-robin fairness, upstream dedup and epoch/CRC rejection
+PASS four-node real acquisition -> concentrator; no early virtual PUBACK; external completion -> node ACK; targeted unchanged Config downlink
+PASS 32 independent full queues, bounded overflow and round-robin draining without starvation
+PASS SD -> virtual radio -> concentrator -> upstream PUBACK -> virtual PUBACK -> durable SD retirement; no early deletion

@@ -1,0 +1,4 @@
+PASS continuous RAW / INFERENCE / BOTH selection without changing acquisition ODR
+PASS duty cycle waits for required raw/result admissions; combined mode completes DSP before sleep; suspend/CRC/wake restore
+PASS exact pending inference retained and retried after disconnect without invoking model twice
+PASS inference cadence, bounded model-failure activity and invalid configuration rejection

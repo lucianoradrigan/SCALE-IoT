@@ -1,0 +1,4 @@
+   text	   data	    bss	    dec	    hex	filename
+  42247	    896	 238376	 281519	  44baf	tests/test_p0
+  43682	    888	 125352	 169922	  297c2	tests/test_inertial_pipeline
+  37744	    904	 125352	 164000	  280a0	host/scenario

@@ -1,0 +1,22 @@
+make: Entering directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench'
+./tests/test_fw
+PASS: CRC, chip ID, init, DRDY, I2C fault, conversion, 2048-window DSP, sample and feature frames
+samples=2048 features=1 features_RMS=9.98527 m/s2
+./tests/test_config
+PASS: I2C runtime ODR/range/filter, config versions, error recovery, DSP controls, mailbox/ACK, telemetry pacing
+./tests/test_p0
+PASS T01/T02/T07/T11/T19: driver init, deterministic two-node DSP, private state, shared medium
+PASS T03/T09: remote RX -> MCU config -> I2C -> versioned ACK; stale rejection
+PASS T04/T08: 100 Hz reads / 400 Hz ODR, overwrites and invalid windows
+PASS T05(functional snapshot)/T06/T10: bounded faults, unchanged output, queue backpressure
+PASS: signed quantization saturation and monotonic sensor time
+PASS T12/T13/T20: deterministic loss/retry/drop, independent sleep, explicit unavailable ML
+host sizes: app=20688 node=22680 fleet=90760 bytes; not RV32 RAM/stack measurements
+python3 tests/compare_features_python.py
+case 0: max abs=1.16415322e-10
+case 1: max abs=0
+case 2: max abs=5.96046448e-08
+PASS Python-vs-C synthetic parity (max abs = 5.96046448e-08)
+python3 scripts/test_regressor_reference.py
+PASS AR(1) C/Python exact parity: 3 seeds x 10000 physical ticks
+make: Leaving directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench'

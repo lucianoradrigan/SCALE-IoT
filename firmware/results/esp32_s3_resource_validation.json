@@ -1,0 +1,26 @@
+{
+  "build_16mb": "passed",
+  "xtensa_object_probes": "passed; linked app and model sizes cross-checked",
+  "mode_experiments": 6,
+  "real_tflm_calls": {
+    "raw_continuous": 0,
+    "raw_duty": 0,
+    "inference_continuous": 9,
+    "inference_duty": 2,
+    "both_continuous": 9,
+    "both_duty": 2
+  },
+  "checks": [
+    "12-second state-time conservation for every row",
+    "Per-component energy sum matches total",
+    "Average power equals energy/duration",
+    "No calibrated power claim",
+    "Document binary fingerprint matches built image"
+  ],
+  "document": "docs/ESP32_S3_16MB_FIRMWARE_RESOURCE_REPORT.md",
+  "not_executed": [
+    "physical flashing",
+    "physical power measurement",
+    "runtime heap/stack profiling"
+  ]
+}

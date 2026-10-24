@@ -1,0 +1,5 @@
+PASS protobuf scheduled capture with radio OFF: sensor/DSP MCU remains active, SD bytes replay unchanged, PUBACK retires record and peer remains independent
+PASS broker outage and lost PUBACK preserve records; bounded upload window closes radio and later retry succeeds (at-least-once)
+PASS PUBACK plus failed SD retirement preserves recoverable metadata; radio closes, remount/retry completes without false deletion
+PASS SD-only policy, full-card backpressure pauses capture without overwrite, unavailable media and incompatible policy rejection
+PASS persistent SD FIFO after driver/RAM reset, CRC metadata, ring reuse and node identity binding

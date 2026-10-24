@@ -1,0 +1,98 @@
+{
+  "model_id": "synthetic-vibration-v1",
+  "implementation": "components/signal_source/inertial_regressor.c",
+  "origin": "SYNTHETIC_NOT_FITTED",
+  "measurement_data_used": false,
+  "fitted": false,
+  "training_files": [],
+  "validation_files": [],
+  "physical_data_units": {
+    "acceleration": "micro-g",
+    "angular_rate": "micro-degrees/s"
+  },
+  "parameters": {
+    "rotor_hz": {
+      "value": 30,
+      "basis": "chosen 1800-RPM test scenario, not a measured rotor trace"
+    },
+    "gravity_bias_ug": {
+      "value": [
+        0,
+        0,
+        1000000
+      ],
+      "basis": "chosen stationary Z orientation"
+    },
+    "gyro_bias_udps": {
+      "value": [
+        0,
+        0,
+        0
+      ],
+      "basis": "ideal zero-rate test assumption"
+    },
+    "ar_q15": {
+      "value": 28672,
+      "basis": "chosen stable AR coefficient 7/8, not fitted"
+    },
+    "innovation_micro_units": {
+      "value": [
+        12000,
+        9000,
+        6000,
+        180000,
+        140000,
+        110000
+      ],
+      "basis": "chosen test amplitudes; not BMI270 noise-density data"
+    },
+    "harmonic_amplitudes_micro_units": {
+      "value": [
+        220000,
+        130000,
+        70000,
+        12000000,
+        7000000,
+        3500000
+      ],
+      "basis": "chosen six-axis functional test excitation"
+    },
+    "second_harmonic_fraction": {
+      "value": 0.2,
+      "basis": "chosen test signal, not estimated"
+    },
+    "physical_step_us": {
+      "value": 125,
+      "basis": "functional physical-source cadence independent of BMI270 ODR"
+    }
+  },
+  "original_repository": {
+    "cwru_loader": "esp32 sibling ml/cwru.py reads acc_x only",
+    "raw_dataset_files_in_package": false,
+    "used_by_this_model": false,
+    "original_synthetic_generator_used_by_this_model": false
+  },
+  "sensor_transfer_source": {
+    "document": "Bosch BMI270 DS000 rev 1.6 March 2026",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf",
+    "basis": "electrical sensitivity tables 2/3 and DATA range register maps, not physical machine dynamics"
+  },
+  "optional_white_noise": {
+    "units": "same per-channel physical micro-units",
+    "distribution": "bounded uniform, independent seeded RNG",
+    "default": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "applies_to": "generated AR/vibration profiles, not trace replay",
+    "calibrated": false
+  },
+  "downstream_neural_fixture": {
+    "manifest": "ml/artifacts/model_manifest.json",
+    "note": "Neural classifier is trained on synthetic C-generated windows; physical AR coefficients remain not fitted"
+  }
+}

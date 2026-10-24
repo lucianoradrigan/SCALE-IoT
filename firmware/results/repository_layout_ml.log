@@ -1,0 +1,139 @@
+cmake -S ml -B build/ml -DCMAKE_BUILD_TYPE=Release
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/seven/post_doc/FPGA/firmware-lite/build/ml
+cmake --build build/ml -j4
+gmake[1]: Entering directory '/home/seven/post_doc/FPGA/firmware-lite/build/ml'
+[  3%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/coordinator/fw_communications.c.o
+[  3%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/debug_log.cc.o
+[  4%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/storage/fw_sd_spool.c.o
+[  4%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/concentrator/fleet_gateway.c.o
+[  5%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/flatbuffer_utils.cc.o
+[  6%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/storage/fw_sd_record.c.o
+[  7%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/storage/fw_sd_spi.c.o
+[  8%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/coordinator/mcu_controller.c.o
+[ 10%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/radio/wifi_station.c.o
+[ 10%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/memory_helpers.cc.o
+[ 11%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_allocation_info.cc.o
+[ 13%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/radio/mqtt_session.c.o
+[ 14%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/radio/virtual_medium.c.o
+[ 15%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/storage/checkpoint.c.o
+[ 16%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/sensor/bmi270_profile.c.o
+[ 17%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/protocol/fw_protobuf.c.o
+[ 18%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/instrumentation/energy_model.c.o
+[ 19%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/instrumentation/device_clock.c.o
+[ 20%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/protocol/config_service.c.o
+[ 21%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/coordinator/power_policy.c.o
+[ 22%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/radio/radio_link.c.o
+[ 23%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/acquisition/acquisition.c.o
+[ 25%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/acquisition/bmi270_min.c.o
+[ 26%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/coordinator/fw_app.c.o
+[ 27%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/protocol/fw_packets.c.o
+[ 28%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/dsp/nebulaedge_features.c.o
+[ 29%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/protocol/fw_control.c.o
+[ 30%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/store_forward.c.o
+[ 31%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/sd/sd_spi_model.c.o
+[ 32%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/sd_node.c.o
+[ 33%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/signal_source/inertial_regressor.c.o
+[ 34%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_allocator.cc.o
+[ 35%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/sensor/sensor.c.o
+[ 36%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_context.cc.o
+[ 38%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/radio.c.o
+[ 39%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/hal_host.c.o
+[ 40%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/fleet.c.o
+[ 41%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_interpreter_context.cc.o
+[ 42%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/checkpoint_file.c.o
+[ 43%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/network.c.o
+[ 44%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/signal_source/inertial_training_profiles.c.o
+[ 45%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/firmware-lite/components/mcu/inference/ml_backend.c.o
+[ 46%] Linking C static library libnebula_host.a
+[ 46%] Built target nebula_host
+[ 47%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_interpreter_graph.cc.o
+[ 48%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_interpreter.cc.o
+[ 50%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_log.cc.o
+[ 51%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_op_resolver.cc.o
+[ 52%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_profiler.cc.o
+[ 53%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_resource_variable.cc.o
+[ 54%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_time.cc.o
+[ 55%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/micro_utils.cc.o
+[ 56%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/system_setup.cc.o
+[ 57%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/tflite_bridge/flatbuffer_conversions_bridge.cc.o
+[ 58%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/tflite_bridge/micro_error_reporter.cc.o
+[ 59%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/memory_planner/greedy_memory_planner.cc.o
+[ 60%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/memory_planner/linear_memory_planner.cc.o
+[ 61%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/arena_allocator/non_persistent_arena_buffer_allocator.cc.o
+[ 63%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/arena_allocator/persistent_arena_buffer_allocator.cc.o
+[ 64%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/arena_allocator/single_arena_buffer_allocator.cc.o
+[ 65%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/kernel_util.cc.o
+[ 66%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/fully_connected.cc.o
+[ 67%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/fully_connected_common.cc.o
+[ 68%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/logistic.cc.o
+[ 69%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/logistic_common.cc.o
+[ 70%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/softmax.cc.o
+[ 71%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/softmax_common.cc.o
+[ 72%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/quantize.cc.o
+[ 73%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/quantize_common.cc.o
+[ 75%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/dequantize.cc.o
+[ 76%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/micro/kernels/dequantize_common.cc.o
+[ 77%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/core/c/common.cc.o
+[ 78%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/core/api/flatbuffer_conversions.cc.o
+[ 79%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/core/api/tensor_utils.cc.o
+[ 80%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/kernels/kernel_util.cc.o
+[ 81%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/kernels/internal/common.cc.o
+[ 82%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/kernels/internal/quantization_util.cc.o
+[ 83%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/kernels/internal/portable_tensor_utils.cc.o
+[ 84%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/kernels/internal/tensor_utils.cc.o
+[ 85%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/kernels/internal/tensor_ctypes.cc.o
+[ 86%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/lite/kernels/internal/reference/portable_tensor_utils.cc.o
+[ 88%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/compiler/mlir/lite/core/api/error_reporter.cc.o
+[ 89%] Building CXX object CMakeFiles/nebula_tflm.dir/home/seven/post_doc/FPGA/firmware-lite/third_party/esp-tflite-micro/tensorflow/compiler/mlir/lite/schema/schema_utils.cc.o
+[ 90%] Linking CXX static library libnebula_tflm.a
+[ 90%] Built target nebula_tflm
+[ 92%] Building CXX object CMakeFiles/nebula_model.dir/home/seven/post_doc/FPGA/firmware-lite/support/tflm/ml_tflm.cc.o
+[ 92%] Building C object CMakeFiles/nebula_model.dir/artifacts/trained_model.c.o
+[ 93%] Linking CXX static library libnebula_model.a
+[ 93%] Built target nebula_model
+[ 94%] Building C object CMakeFiles/report_mcu_modes.dir/report_mcu_modes.c.o
+[ 95%] Building C object CMakeFiles/gateway_host_ml.dir/home/seven/post_doc/FPGA/firmware-lite/platforms/host/gateway_host.c.o
+[ 96%] Building C object CMakeFiles/test_ml.dir/home/seven/post_doc/FPGA/firmware-lite/tests/test_ml.c.o
+[ 97%] Linking CXX executable report_mcu_modes
+[ 98%] Linking CXX executable gateway_host_ml
+[ 98%] Built target report_mcu_modes
+[ 98%] Built target gateway_host_ml
+[100%] Linking CXX executable test_ml
+[100%] Built target test_ml
+gmake[1]: Leaving directory '/home/seven/post_doc/FPGA/firmware-lite/build/ml'
+./build/ml/test_ml
+PASS actual TensorFlow Lite Micro: 120/120 holdout; probability max_abs=0 severity max_abs=0.00390625 MAE=0.0439022899; model=6328 B arena_used=2528 B context=20752 B
+PASS model size/integrity, finite input and sampling/feature contract rejection; failed preflight preserves active model
+PASS live node 1: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=0 severity=0.000000 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 2: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=1 severity=0.769531 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 3: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=2 severity=0.808594 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS shared immutable model with independent node interpreters/arenas and unchanged peer results
+PASS local sensor-source INFER Config accepts resident model version and rejects unavailable version without replacing it
+PASS retained protobuf policy -> MCU controller RAW/INFERENCE/BOTH with actual TFLM, QoS1 MQTT, continuous and duty-cycled sleep
+PASS actual TFLM RAW/INFERENCE/BOTH -> durable SD -> scheduled radio wake -> original protobuf MQTT/PUBACK with independent nodes
+PASS actual three-node TFLM -> unchanged InferResult -> fair concentrator -> explicit upstream confirmation -> virtual PUBACK
+PYTHONDONTWRITEBYTECODE=1 /home/seven/post_doc/paper_federative/.venv-tf/bin/python tests/test_ml_gateway.py
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792871331.587677     617 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792871332.728945     617 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/home/seven/post_doc/paper_federative/.venv-tf/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+PASS three live MCU InferResult protobuf packets -> original DataCodec; TFLM/TFLite max_abs=0
+PASS original ConfigAck reports actual resident model and negative ACK for unavailable model version
+./tests/test_fleet_gateway
+PASS private bounded queues, sender/protobuf identity, stable lease, round-robin fairness, upstream dedup and epoch/CRC rejection
+PASS four-node real acquisition -> concentrator; no early virtual PUBACK; external completion -> node ACK; targeted unchanged Config downlink
+PASS 32 independent full queues, bounded overflow and round-robin draining without starvation
+PASS SD -> virtual radio -> concentrator -> upstream PUBACK -> virtual PUBACK -> durable SD retirement; no early deletion
+PYTHONDONTWRITEBYTECODE=1 /home/seven/asl/.venv/bin/python tests/test_mqtt_uplink.py --with-ml
+PASS full TFLM + private SD nodes -> internal concentrator -> MQTT stream; gateway-selected store-forward and inference results
+PASS byte-fragmented bridge framing; four actual MCU nodes -> one MQTT client -> protobuf decoding; targeted Config -> actual MCU ACK
+PASS lost broker PUBACK/disconnect: same leased publication retries with DUP and no premature node acknowledgement
+LIMIT: TCP bind/connect unavailable in sandbox; broker is a minimal MQTT protocol fixture over socketpair, not Mosquitto

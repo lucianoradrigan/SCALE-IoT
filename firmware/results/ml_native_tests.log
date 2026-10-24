@@ -1,0 +1,6 @@
+PASS actual TensorFlow Lite Micro: 120/120 holdout; probability max_abs=0 severity max_abs=0.00390625 MAE=0.0439022899; model=6328 B arena_used=2528 B context=20752 B
+PASS model size/integrity, finite input and sampling/feature contract rejection; failed preflight preserves active model
+PASS live node 1: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=0 severity=0.000000 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 2: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=1 severity=0.769531 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 3: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=2 severity=0.808594 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS shared immutable model with independent node interpreters/arenas and unchanged peer results

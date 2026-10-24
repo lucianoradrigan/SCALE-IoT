@@ -1,0 +1,29 @@
+{
+  "scope": "Optional private SPI SD block interface and record primitives; no FAT or physical card",
+  "tests": {
+    "unit_and_integration": "passed; results/sd_spi_tests.log",
+    "regression_with_real_tflm": "passed; results/sd_spi_full_tests.log",
+    "asan_ubsan": "passed; results/sd_spi_sanitizers.log; leak detection disabled",
+    "esp32_16mb_compile": "passed; results/sd_spi_esp32_build.log; SD driver unused by fixture and garbage-collected",
+    "original_sources": "132 original and 29 v0.2 archived files byte-identical"
+  },
+  "source_board_reference": {
+    "host": "SPI3",
+    "run_hz": 4000000,
+    "mosi": 21,
+    "sclk": 38,
+    "miso": 47,
+    "chip_select": "FXL6408 at I2C 0x44, IO0"
+  },
+  "target_abi_driver_bytes": 32,
+  "target_abi_spi_bus_bytes": 16,
+  "target_abi_model_bytes": 1656,
+  "limitations": [
+    "No FAT/NDJSON or automatic stream logging",
+    "No SD configuration protobuf extension",
+    "No physical GPIO/expander or electrical SPI timing",
+    "SPI clock budget does not block the global host scheduler",
+    "No SD current/energy profile; existing power totals exclude SD",
+    "Caller-supplied bounded backing image with SDHC wire semantics, not capacity compliance"
+  ]
+}

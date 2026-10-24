@@ -1,0 +1,14 @@
+# Current scope and limitations
+
+MCU protobuf and a six-axis C physical regressor are now implemented. The active reference is [esp32_firmware_parity_matrix.md](esp32_firmware_parity_matrix.md). The default I2C payload is actual signed little-endian binary register bytes; physical conversion and protobuf packing occur in MCU C. Remaining original initialization/timing/calibration/transport/model gaps are explicitly listed there. The earlier P0 notes below are historical where superseded by that matrix.
+
+# Assumptions and open gaps
+
+* Fidelity is `functional_fast`, transactional register-level reference. No RTL, SCL/SDA timing, IRQ implementation, calibrated sensor filtering, FIFO, physical boot upload or analog noise calibration.
+* BMI270 register encodings/ranges were contrasted with Bosch datasheet revision 1.6 (March 2026): https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf . The register subset and simplified DRDY clearing/atomic burst rules are emulator choices, not proof of complete hardware equivalence. The reduced driver now rejects illegal gyro 12.5 Hz and supports 3200 Hz; physical legal mode combinations still need review. P0 validated profiles use 400/1600 Hz accelerometer and 400 Hz gyro. 3200 Hz uses alternating 312/313 us intervals and is verified to commit 3200 gyro samples per second.
+* The original I2C read helper uses separate transmit/register and receive calls under a mutex. A future combined repeated-START backend must be compared against the device protocol, not assumed identical to the original waveform.
+* The I2C budget counts byte clocks at 400 kHz. It neither advances CPU time nor delays sensor commits, and excludes electrical START/STOP/stretching. Timeout injection returns bounded status; no stalled-wire simulation exists.
+* No RISC-V compiler, Verilator or Icarus was found on PATH. No FPGA/core/board is selected. The copied MMIO backend/main are legacy examples, not the implemented host radio or a bootable target. IRQ/poll equivalence, true 64-bit target time, target deadlines and bus timeout recovery remain M1/P1 gaps.
+* No MQTT broker/client is implemented. The offline protobuf adapter now passes a real original gateway codec round-trip. Radio RX is injected into a bounded queue by a gateway mock without modeled downlink airtime. Internal Config is a reduced command, not protobuf Config. The extended command now configures sleep and acquisition in portable MCU services.
+* FFT parity does not establish full original application equivalence. At 400 Hz, the 16th order at 1800 RPM exceeds Nyquist; no claim of valid full-band coverage. Python oracle depends on NumPy.
+* No physical CPU timing, current, FPGA power, utilization, fmax, TinyML accuracy or validated inference. All energy powers are synthetic placeholders. Detailed updated module status and remaining software differences are in firmware_fidelity.md. No 8–64-node run is claimed.

@@ -1,0 +1,16 @@
+{
+  "image_bytes": 260560,
+  "static_sram_bytes": 103765,
+  "target_objects": {
+    "acquisition": 48,
+    "command": 44,
+    "controller": 560,
+    "dsp": 12292,
+    "fw_app": 21464,
+    "ml_context": 20736,
+    "policy": 52,
+    "radio_queue": 2344,
+    "sensor": 656,
+    "services": 240
+  }
+}

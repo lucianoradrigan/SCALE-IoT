@@ -1,0 +1,20 @@
+cmake -S ml -B build/ml -DCMAKE_BUILD_TYPE=Release
+cc -Iinclude -Imodels -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Ihost src/fleet_gateway.c src/fw_sd_spool.c src/fw_communications.c src/fw_sd_record.c src/fw_sd_spi.c src/mcu_controller.c src/wifi_station.c src/mqtt_session.c src/virtual_medium.c src/checkpoint.c src/bmi270_profile.c src/fw_protobuf.c src/energy_model.c src/device_clock.c src/config_service.c src/power_policy.c src/radio_link.c src/acquisition.c src/bmi270_min.c src/fw_app.c src/fw_packets.c src/nebulaedge_features.c src/fw_control.c host/store_forward.c host/sd_spi_model.c host/sd_node.c models/inertial_regressor.c host/sensor.c host/radio.c host/hal_host.c host/fleet.c host/checkpoint_file.c host/network.c host/gateway_host.c -o host/gateway_host -lm
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml
+cmake --build build/ml -j4
+gmake[1]: Entering directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml'
+gmake[1]: warning: -j4 forced in submake: resetting jobserver mode.
+[  1%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/host/radio.c.o
+[ 52%] Built target nebula_tflm
+[ 55%] Built target nebula_model
+[ 56%] Linking C static library libnebula_host.a
+[ 93%] Built target nebula_host
+[ 95%] Linking CXX executable report_mcu_modes
+[ 95%] Linking CXX executable gateway_host_ml
+[ 96%] Linking CXX executable test_ml
+[ 98%] Built target report_mcu_modes
+[ 98%] Built target gateway_host_ml
+[100%] Built target test_ml
+gmake[1]: Leaving directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml'

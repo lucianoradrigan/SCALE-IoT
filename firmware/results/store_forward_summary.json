@@ -1,0 +1,37 @@
+{
+  "scope": "Host MCU acquisition, durable SPI SD spool and scheduled per-node radio communication",
+  "profiles": [
+    "LIVE",
+    "SD_ONLY",
+    "STORE_FORWARD"
+  ],
+  "telemetry": [
+    "RAW",
+    "INFERENCE",
+    "BOTH"
+  ],
+  "policy_protobuf_version": 2,
+  "delivery": "at-least-once; retire only after matching PUBACK and successful SD metadata persistence",
+  "tests": {
+    "full_regression_real_tflm": "passed; results/store_forward_full_tests.log",
+    "outage_full_card_ack_sd_fault_and_remount": "passed; results/store_forward_tests.log",
+    "asan_ubsan": "passed; results/store_forward_sanitizers.log; leak detection disabled",
+    "cli_example_roundtrip": "passed; active-policy ACK matches requested 60 s / 10 s / 100 record policy",
+    "trace": "passed; [radio off,off,on,off] and continued acquisition; results/store_forward_cycle.csv",
+    "esp32_16mb_compile": "passed, not flashed; separate build/esp32_16mb_buffered fixture",
+    "source_integrity": "132 original and 29 v0.2 files byte-identical"
+  },
+  "resources": {
+    "image_bytes": 260560,
+    "static_main_sram_bytes": 103765,
+    "binary_sha256": "2c535c996c72404c70b92e7e5e4c9ff8f55053ef1a2d8add48479be59fce3971"
+  },
+  "limitations": [
+    "New SD policies require continuous MCU and mounted reserved spool with virtual MQTT QoS1",
+    "SD raw block format, not FAT files; finite storage pauses capture when full",
+    "SD high-rate throughput and global scheduler blocking not physically calibrated",
+    "SD power excluded; active MCU/radio energy terms synthetic",
+    "Physical SD/network/RTC integration not instantiated by ESP32 fixture",
+    "Duplicates possible after lost PUBACK; no exactly-once application guarantee"
+  ]
+}

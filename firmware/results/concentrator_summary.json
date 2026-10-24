@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-24",
+  "scope": "Internal C concentrator and one external MQTT client prototype in host",
+  "components": [
+    "src/fleet_gateway.c",
+    "include/fleet_gateway.h",
+    "host/gateway_host.c",
+    "bridge/gateway_wire.py",
+    "bridge/mqtt_uplink.py"
+  ],
+  "capacities": {
+    "default_nodes": 32,
+    "queue_depth_per_node": 4,
+    "payload_max_bytes": 512,
+    "outstanding_bridge_leases": 1,
+    "wire_version": "NBG1"
+  },
+  "ack_chain": "external QoS1 PUBACK -> lease completion -> matching virtual MQTT PUBACK -> node SD retirement",
+  "verification": {
+    "core_32_node_bounds_fairness_and_sd_chain": "passed; results/concentrator_full_tests.log",
+    "four_node_mqtt_wire_and_targeted_config": "passed; OS socketpair with descriptor I/O",
+    "lost_puback_reconnect_and_dup": "passed; minimal broker protocol fixture",
+    "tflm_sd_full_backend": "passed; results/mqtt_uplink_ml_summary.json",
+    "native_asan_ubsan": "passed; results/concentrator_sanitizers.log; leak detection disabled",
+    "xtensa_cross_compile": "passed for portable core object, not an FPGA image",
+    "source_integrity": "132 original and 29 v0.2 files byte-identical"
+  },
+  "target_abi_bytes": {
+    "gateway": 90424,
+    "node_queue_state": 2824,
+    "event": 544,
+    "bridge_message": 608
+  },
+  "limits": [
+    "No TCP/Mosquitto/Wi-Fi/TLS validation: sandbox denies network sockets/syscalls and Mosquitto absent",
+    "One client TCP adapter implemented for unrestricted runtime; executed protocol fixture is not a full broker",
+    "No FPGA synthesis/deployment or physical adapter selected",
+    "Concentrator queues volatile; no exactly-once/cold-reset persistence guarantee",
+    "Cold per-node client reset with identifier reuse needs incarnation/resynchronization support",
+    "Node and physical bridge power/timing not calibrated"
+  ],
+  "host_demo_binaries": {
+    "host/gateway_host": "3958580c9d7176b4a46c00202de08bcd9eac45aca63d22928054dc602974acf1",
+    "build/ml/gateway_host_ml": "3bc79a2e4a6781cf6846883fcf76fdf6bc348975e30fccecdb6ac83a882fdd85"
+  }
+}

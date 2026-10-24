@@ -1,0 +1,15 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml
+[  3%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/config_service.c.o
+[  3%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/fw_protobuf.c.o
+[  3%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/mcu_controller.c.o
+[ 62%] Built target nebula_tflm
+[ 63%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/fw_app.c.o
+[ 65%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/host/radio.c.o
+[ 68%] Built target nebula_model
+[ 70%] Linking C static library libnebula_host.a
+[ 97%] Built target nebula_host
+[ 98%] Building C object CMakeFiles/report_mcu_modes.dir/report_mcu_modes.c.o
+[100%] Linking CXX executable report_mcu_modes
+[100%] Built target report_mcu_modes

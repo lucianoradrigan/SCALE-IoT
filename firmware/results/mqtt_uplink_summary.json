@@ -1,0 +1,70 @@
+[
+  {
+    "fail_first": false,
+    "full_features": false,
+    "bridge": {
+      "connects": 1,
+      "reconnects": 0,
+      "publishes": 94,
+      "pubacks": 94,
+      "config_accepted": 1,
+      "config_rejected": 0,
+      "protocol_errors": 0,
+      "upstream_wall_us_total": 8158,
+      "upstream_wall_us_max": 136,
+      "bridge_backpressure": 0,
+      "framing_errors": 0
+    },
+    "concentrator": {
+      "nodes": 4,
+      "virtual_us": 2999264,
+      "confirmed_upstream": 94,
+      "framing_errors": 0,
+      "stale_acks": 0,
+      "sd_retired": 0,
+      "inferences": 0
+    },
+    "identities": [
+      "virtual-1",
+      "virtual-2",
+      "virtual-3",
+      "virtual-4"
+    ],
+    "sessions": 1,
+    "transport": "OS socketpair MQTT stream, not TCP/Wi-Fi/Mosquitto"
+  },
+  {
+    "fail_first": true,
+    "full_features": false,
+    "bridge": {
+      "connects": 2,
+      "reconnects": 1,
+      "publishes": 96,
+      "pubacks": 95,
+      "config_accepted": 2,
+      "config_rejected": 0,
+      "protocol_errors": 0,
+      "upstream_wall_us_total": 111595,
+      "upstream_wall_us_max": 101374,
+      "bridge_backpressure": 0,
+      "framing_errors": 0
+    },
+    "concentrator": {
+      "nodes": 4,
+      "virtual_us": 2999512,
+      "confirmed_upstream": 95,
+      "framing_errors": 0,
+      "stale_acks": 0,
+      "sd_retired": 0,
+      "inferences": 0
+    },
+    "identities": [
+      "virtual-1",
+      "virtual-2",
+      "virtual-3",
+      "virtual-4"
+    ],
+    "sessions": 2,
+    "transport": "OS socketpair MQTT stream, not TCP/Wi-Fi/Mosquitto"
+  }
+]

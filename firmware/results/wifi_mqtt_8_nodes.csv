@@ -1,0 +1,9 @@
+run_id,seed,node_id,platform,t_virtual_us,status,wifi_associations,wifi_disconnects,mqtt_connects,mqtt_reconnects,mqtt_publishes,broker_receipts,pubacks,collisions,phy_errors,queue_full,radio_drops,features_windows,mcu_energy_j,sensor_energy_j,radio_energy_j,energy_profile,trace_overflows
+wifi-mqtt-v1,42,1,host_mock,6000000,UNCALIBRATED_MODEL,1,0,2,1,543,542,542,146,0,185,0,1,0.012000000,0.006000000,0.073839860,synthetic-v3-uncalibrated,42664
+wifi-mqtt-v1,42,2,host_mock,6000000,UNCALIBRATED_MODEL,1,0,1,0,599,599,599,150,0,0,0,1,0.012000000,0.006000000,0.075090660,synthetic-v3-uncalibrated,42664
+wifi-mqtt-v1,42,3,host_mock,6000000,UNCALIBRATED_MODEL,1,0,1,0,598,598,598,125,0,0,0,1,0.012000000,0.006000000,0.074533442,synthetic-v3-uncalibrated,42664
+wifi-mqtt-v1,42,4,host_mock,6000000,UNCALIBRATED_MODEL,1,0,3,2,488,486,486,109,0,370,0,1,0.012000000,0.006000000,0.072095196,synthetic-v3-uncalibrated,42664
+wifi-mqtt-v1,42,5,host_mock,6000000,UNCALIBRATED_MODEL,1,0,2,1,543,542,542,140,0,186,0,1,0.012000000,0.006000000,0.073756454,synthetic-v3-uncalibrated,42664
+wifi-mqtt-v1,42,6,host_mock,6000000,UNCALIBRATED_MODEL,1,0,2,1,532,531,531,140,0,185,1,1,0.012000000,0.006000000,0.073511546,synthetic-v3-uncalibrated,42664
+wifi-mqtt-v1,42,7,host_mock,6000000,UNCALIBRATED_MODEL,1,0,1,0,599,599,598,153,0,0,0,1,0.012000000,0.006000000,0.075087308,synthetic-v3-uncalibrated,42664
+wifi-mqtt-v1,42,8,host_mock,6000000,UNCALIBRATED_MODEL,1,0,2,1,543,542,542,129,0,186,0,1,0.012000000,0.006000000,0.073546760,synthetic-v3-uncalibrated,42664

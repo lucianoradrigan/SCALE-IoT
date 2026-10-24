@@ -1,0 +1,17 @@
+{
+  "scope": "Portable MCU coordinator and host lifecycle verification",
+  "tests": {
+    "regression_gateway_dsp_and_real_tflm": "passed; results/mcu_controller_final_tests.log",
+    "controller_asan_ubsan": "passed; leak detection disabled for sandbox compatibility",
+    "esp32_s3_build": "passed; not flashed"
+  },
+  "esp32_image": {
+    "bytes": 260160,
+    "sha256": "dc537da91b57828942233e416671807d46f0194c29f2ebac98f1d7be1b63138f"
+  },
+  "limitations": [
+    "Policy configuration uses C API; original protobuf has no remote policy extension",
+    "Physical Wi-Fi, NVS and deep sleep are not exercised by the ESP32 continuous inference fixture",
+    "Host timing and energy remain synthetic"
+  ]
+}

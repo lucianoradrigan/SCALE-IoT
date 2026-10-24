@@ -1,0 +1,4 @@
+PASS SPI mode-0 SDHC init, CRC vectors, 512-byte I/O, bounds, CRC failure atomic output, write protection, busy timeout and independent cards
+PASS actual sensor -> MCU Data2 protobuf -> SPI sector record -> verified readback; media corruption and command CRC errors
+PASS absent card bounded initialization; committed sectors survive power cycle; unfinished write is not reported complete
+PASS coordinator SD sync-before-sleep, optional power gate, no asleep SPI traffic, wake reinit and blocked sleep on stuck write

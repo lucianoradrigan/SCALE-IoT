@@ -1,0 +1,5 @@
+event,virtual_us,acquired_samples,sd_pending,radio_requested_on,sd_retired_after_puback,mqtt_pubacks
+CAPTURE_RADIO_OFF,100000,96,1,0,0,1
+CAPTURE_CONTINUES,200000,256,1,0,0,1
+SCHEDULED_RADIO_ON,251375,338,1,1,0,1
+DELIVERED_AND_RADIO_OFF,450000,656,0,0,1,2

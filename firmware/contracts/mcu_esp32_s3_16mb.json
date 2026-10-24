@@ -1,0 +1,33 @@
+{
+  "id": "esp32-s3-wroom-1-n16-reference-v1",
+  "descriptive_only": true,
+  "module_assumed": "ESP32-S3-WROOM-1-N16",
+  "main_cpu": {
+    "isa": "Xtensa LX7",
+    "bits": 32,
+    "cores": 2,
+    "maximum_clock_hz": 240000000,
+    "compiled_clock_hz": 160000000,
+    "single_precision_fpu": true
+  },
+  "memory_bytes": {
+    "external_flash": 16777216,
+    "internal_sram": 524288,
+    "rom": 393216,
+    "rtc_fast_sram": 8192,
+    "rtc_slow_sram": 8192,
+    "psram": 0
+  },
+  "application_partition_bytes": 1048576,
+  "module_supply_v": 3.3,
+  "sensor_reference_supply_v": 1.8,
+  "energy_profile": "datasheet-sleep-v1-active-synthetic-uncalibrated",
+  "calibrated": false,
+  "evidence": "results/esp32_s3_16mb_resources.json",
+  "limitations": [
+    "No physical module identity was read",
+    "Descriptive metadata does not configure an instruction-set simulator",
+    "Internal SRAM is not entirely available as application heap",
+    "No external PSRAM assumed from flash capacity"
+  ]
+}

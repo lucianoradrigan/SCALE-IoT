@@ -1,0 +1,58 @@
+{
+  "id": "datasheet-sleep-v1-active-synthetic-uncalibrated",
+  "calibrated": false,
+  "source_kind": "Datasheet typical reference anchors for sensor states and MCU deep sleep; active MCU/radio terms remain synthetic",
+  "retrieved_on": "2026-10-22",
+  "references": {
+    "bmi270": {
+      "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf",
+      "revision": "1.6, BST-BMI270-DS000-08, March 2026",
+      "tables": "2 and 6",
+      "voltage_v": 1.8,
+      "temperature_c": 25,
+      "typical_current_a": {
+        "suspend": 3.5e-06,
+        "configuration": 0.00012,
+        "accelerometer_normal": 0.00021,
+        "gyroscope_normal": 0.0006,
+        "both_normal": 0.000685
+      }
+    },
+    "esp32_s3": {
+      "url": "https://documentation.espressif.com/esp32_s3_datasheet_en.pdf",
+      "revision": "2.2",
+      "table": "5-10",
+      "assumed_voltage_v": 3.3,
+      "typical_deep_sleep_current_a": 7e-06,
+      "conditions": "RTC memory on; RTC peripherals and ULP off. Board/regulator/flash/PSRAM/leakage overhead not modeled."
+    }
+  },
+  "units": "watt",
+  "mcu": {
+    "active": 0.002,
+    "drain": 0.002,
+    "sleep": 2.31e-05,
+    "wake": 0.003,
+    "settle": 0.002,
+    "fault": 0.001
+  },
+  "sensor": {
+    "suspend": 6.3e-06,
+    "accelerometer": 0.000378,
+    "gyroscope": 0.00108,
+    "both": 0.001233,
+    "configuration": 0.00021600000000000002
+  },
+  "radio": {
+    "idle": 0.01,
+    "cca": 0.012,
+    "backoff": 0.012,
+    "tx": 0.1,
+    "wait_ack": 0.04,
+    "rx": 0.04,
+    "sleep": 0,
+    "wake": 0.03,
+    "disconnected": 0.001
+  },
+  "radio_sleep_note": "Integrated Wi-Fi adds zero during deep sleep; its off-state is included in the ESP32 chip sleep anchor. External tools/mqtt_bridge/FPGA power is excluded."
+}

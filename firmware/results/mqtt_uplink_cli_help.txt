@@ -1,0 +1,26 @@
+usage: mqtt_uplink.py [-h] [--host HOST] [--port PORT] [--nodes NODES]
+                      [--duration DURATION] [--firmware FIRMWARE] [--sd]
+                      [--client-id CLIENT_ID] [--stats STATS] [--tls]
+                      [--cafile CAFILE] [--username USERNAME]
+                      [--password-env PASSWORD_ENV]
+
+One physical MQTT 3.1.1 session for many virtual nodes. Dependency-free
+bounded QoS1 subset over TCP (optional TLS). The concentrator owns uplink
+storage; no C PUBACK is emitted until the real broker PUBACK arrives. This is
+a prototype transport, not a general-purpose MQTT client library.
+
+options:
+  -h, --help            show this help message and exit
+  --host HOST
+  --port PORT
+  --nodes NODES
+  --duration DURATION
+  --firmware FIRMWARE
+  --sd                  Attach a private reserved 128-sector SD image per
+                        simulated node
+  --client-id CLIENT_ID
+  --stats STATS
+  --tls
+  --cafile CAFILE
+  --username USERNAME
+  --password-env PASSWORD_ENV

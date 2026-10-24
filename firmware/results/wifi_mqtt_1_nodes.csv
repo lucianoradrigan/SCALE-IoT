@@ -1,0 +1,2 @@
+run_id,seed,node_id,platform,t_virtual_us,status,wifi_associations,wifi_disconnects,mqtt_connects,mqtt_reconnects,mqtt_publishes,broker_receipts,pubacks,collisions,phy_errors,queue_full,radio_drops,features_windows,mcu_energy_j,sensor_energy_j,radio_energy_j,energy_profile,trace_overflows
+wifi-mqtt-v1,42,1,host_mock,6000000,UNCALIBRATED_MODEL,1,0,1,0,600,600,600,0,0,0,0,1,0.012000000,0.006000000,0.071588830,synthetic-v3-uncalibrated,3564

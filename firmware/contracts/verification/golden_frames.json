@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "byte_order": "little",
+  "crc": "CRC16-CCITT-FALSE, init 0xffff, poly 0x1021, no xorout",
+  "notes": "Protocol independent of protobuf; use frame byte streams as scoreboard vectors (zeros test framing, not scientific DSP)",
+  "frames": [
+    {
+      "name": "sample_zero_node27_seq0_time2500",
+      "length": 30,
+      "hex": "a50101001b0000000000c40900000c000000000000000000000000005fd5",
+      "crc_hex": "5fd5"
+    },
+    {
+      "name": "sample_extremes_node27_seq1_time5000",
+      "length": 30,
+      "hex": "a50101001b0001000000881300000c000080ff7f00000080ff7f00006eb0",
+      "crc_hex": "6eb0"
+    },
+    {
+      "name": "features_zero_node27_seq2047_time5120000",
+      "length": 98,
+      "hex": "a50102001b00ff07000000204e00500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000426",
+      "crc_hex": "0426"
+    }
+  ]
+}

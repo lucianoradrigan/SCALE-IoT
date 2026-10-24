@@ -1,0 +1,195 @@
+{
+  "model_version": 1,
+  "origin": "SYNTHETIC_C_REGRESSOR_NOT_MEASURED",
+  "dataset": "dataset.csv",
+  "dataset_sha256": "123663b876f64ffa382766c3d17a85e4e64c7286aa1f3f6f22a8eeff2edd8abd",
+  "model_sha256": "0ca8b5f243504b7943b003493890235c29086b2000904ca5163434d23de67385",
+  "model_crc32": 3281934003,
+  "model_bytes": 6328,
+  "maximum_model_bytes": 1000000,
+  "tensorflow_version": "2.21.0",
+  "numpy_version": "2.4.6",
+  "architecture_source": "03_REPOSITORIO_ORIGINAL/Nebula-edge-refactoring/ml/train.py",
+  "architecture_source_sha256": "d21d2d885a4f5c55310f5711c77af52384c5ec39985093cb54e4b5fac1d4fbbb",
+  "architecture": "original two-head Dense(32,relu),Dropout(0.2),Dense(16,relu); sigmoid severity + softmax(3)",
+  "parameter_count": 1268,
+  "operators": [
+    "QUANTIZE",
+    "FULLY_CONNECTED",
+    "FULLY_CONNECTED",
+    "FULLY_CONNECTED",
+    "SOFTMAX",
+    "DEQUANTIZE",
+    "FULLY_CONNECTED",
+    "LOGISTIC",
+    "DEQUANTIZE"
+  ],
+  "classes": [
+    "nominal",
+    "increased_vibration",
+    "elevated_noise"
+  ],
+  "feature_set_version": 1,
+  "n_features": 20,
+  "window_size": 2048,
+  "fs_hz": 1600,
+  "min_rpm": 1620,
+  "max_rpm": 1980,
+  "sensor": {
+    "acc_range_g": 8,
+    "gyr_range_dps": 500,
+    "acc_odr_hz": 1600,
+    "gyr_odr_hz": 400,
+    "physical_period_us": 125
+  },
+  "preprocessing": "(raw_features - training_mean) / training_std, outside TFLite as in original runner",
+  "mean": [
+    2.6785006523132324,
+    1.8968607187271118,
+    0.0003221756487619132,
+    2.0811588764190674,
+    1.1592156887054443,
+    2.4361319541931152,
+    2.7638373374938965,
+    10.236528396606445,
+    0.009409667924046516,
+    0.8425518274307251,
+    0.04691841080784798,
+    0.023150961846113205,
+    0.02671092189848423,
+    0.02860322967171669,
+    0.009864515624940395,
+    0.06617800891399384,
+    0.1646742820739746,
+    0.13473010063171387,
+    0.08543644845485687,
+    0.214021235704422
+  ],
+  "std": [
+    1.3501648902893066,
+    0.4059695303440094,
+    0.028133023530244827,
+    0.6446337103843689,
+    0.03762924298644066,
+    0.8449720144271851,
+    1.0189793109893799,
+    4.042727470397949,
+    0.014575452543795109,
+    0.17618170380592346,
+    0.015229064039885998,
+    0.034591127187013626,
+    0.04033912345767021,
+    0.04234591871500015,
+    0.010599343106150627,
+    0.03811844438314438,
+    0.13548706471920013,
+    0.0722925215959549,
+    0.04146105796098709,
+    0.09093531221151352
+  ],
+  "output_severity_index": 1,
+  "output_fault_index": 0,
+  "input_dtype": "float32",
+  "internal_quantization": "int8",
+  "output_dtype": "float32",
+  "split_seed": 2026,
+  "training_seed": 314159,
+  "splits": {
+    "train": {
+      "recordings": [
+        43,
+        36,
+        29,
+        40,
+        3,
+        18,
+        35,
+        6,
+        12,
+        9,
+        5,
+        41,
+        8,
+        25,
+        17,
+        16,
+        19,
+        11,
+        44,
+        38,
+        10,
+        33,
+        2,
+        30,
+        46,
+        21,
+        22,
+        1
+      ],
+      "windows": 336
+    },
+    "validation": {
+      "recordings": [
+        27,
+        0,
+        32,
+        24,
+        20,
+        13,
+        34,
+        15,
+        14,
+        23
+      ],
+      "windows": 120
+    },
+    "test": {
+      "recordings": [
+        45,
+        28,
+        7,
+        26,
+        31,
+        37,
+        47,
+        39,
+        4,
+        42
+      ],
+      "windows": 120
+    }
+  },
+  "epochs": 119,
+  "validation_loss": 0.043503537774086,
+  "metrics": {
+    "tflite_test_accuracy": 1.0,
+    "tflite_severity_mae": 0.04393484195073446,
+    "keras_test_accuracy": 1.0,
+    "keras_severity_mae": 0.04444120451807976,
+    "keras_tflite_probability_max_abs": 0.0039061903953552246,
+    "confusion_matrix": [
+      [
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        40,
+        0
+      ],
+      [
+        0,
+        0,
+        40
+      ]
+    ]
+  },
+  "limits": [
+    "synthetic labels and severity recipe; not real machine diagnoses",
+    "holdout is by nuisance seed/recording, not random neighboring windows",
+    "training/validation/test use the same synthetic signal family",
+    "model size excludes firmware/runtime/arena; no ESP32 timing or energy measured"
+  ],
+  "n_classes": 3
+}

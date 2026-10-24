@@ -1,0 +1,10 @@
+./tests/test_proto_policy
+PASS protobuf policy versioning, idempotent duplicate, conflicting/stale rejection, omission preserves policy, node isolation
+PASS remote BOTH + sleep: acknowledged config; BMI engines off + APS verified; MCU/I2C/DSP and radio stop; wake restores policy
+PASS sleep-state duration conservation and datasheet-anchor energy equation; estimate is uncalibrated, not measured
+PASS failed BMI270 suspend blocks MCU sleep; retained policy change applies after wake/reassociation
+PASS BMI270 configuration mode is distinct from suspend; disabling engines alone does not imply lowest consumption
+PYTHONDONTWRITEBYTECODE=1 /home/seven/asl/.venv/bin/python tests/test_proto_policy.py
+PASS Python protobuf -> virtual QoS1 MQTT -> C MCU: all six policies, active-policy ACK, sleep registers, node isolation and original schema wire compatibility
+PASS negative ACK for unavailable model/version/budget/conflicting sleep; legacy ACK cannot falsely confirm policy support
+PASS gateway helper rejects invalid sensor/cadence/budget inputs before sending

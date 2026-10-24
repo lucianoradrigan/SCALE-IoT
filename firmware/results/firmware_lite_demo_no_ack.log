@@ -1,0 +1,8 @@
+
+MODE store-forward nodes=4 virtual_seconds=8 upstream_ack=0
+node,cfg,reads,dsp_windows,inferences,sd_written,sd_pending,sd_retired,mcu_sleep_us,bmi_suspend_us,upstream_raw,upstream_infer,upstream_config_ack
+1,1,12784,6,0,8,8,0,0,0,0,0,0
+2,1,12784,6,0,8,8,0,0,0,0,0,0
+3,1,12785,6,0,8,8,0,0,0,0,0,0
+4,1,12787,6,0,8,8,0,0,0,0,0,0
+PASS integration scenario

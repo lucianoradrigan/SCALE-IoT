@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.16)
+project(nebula_tflm LANGUAGES C CXX)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+set(ROOT "${CMAKE_CURRENT_LIST_DIR}/..")
+include("${CMAKE_CURRENT_LIST_DIR}/tflm_library.cmake")
+
+file(STRINGS "${ROOT}/Makefile" SOURCE_LINES REGEX "^(OBJ|HOST) =")
+set(HOST_SOURCES)
+foreach(line IN LISTS SOURCE_LINES)
+    string(REGEX REPLACE "^[^=]+=[ ]*" "" line "${line}")
+    separate_arguments(items UNIX_COMMAND "${line}")
+    list(APPEND HOST_SOURCES ${items})
+endforeach()
+list(TRANSFORM HOST_SOURCES PREPEND "${ROOT}/")
+add_library(nebula_host STATIC ${HOST_SOURCES} "${ROOT}/components/signal_source/inertial_training_profiles.c" "${ROOT}/components/mcu/inference/ml_backend.c")
+target_include_directories(nebula_host PUBLIC "${ROOT}/include" "${ROOT}/platforms/host" "${ROOT}/components/signal_source" "${ROOT}/components/sensor" "${ROOT}/components/sd")
+target_compile_options(nebula_host PRIVATE -Wall -Wextra -Werror -pedantic)
+add_executable(test_ml "${ROOT}/tests/test_ml.c")
+target_link_libraries(test_ml PRIVATE nebula_host nebula_model)
+target_compile_options(test_ml PRIVATE -UNDEBUG -Wall -Wextra -Werror -pedantic)
+
+add_executable(report_mcu_modes "${ROOT}/ml/report_mcu_modes.c")
+target_link_libraries(report_mcu_modes PRIVATE nebula_host nebula_model)
+target_compile_options(report_mcu_modes PRIVATE -UNDEBUG -Wall -Wextra -Werror -pedantic)
+
+
+add_executable(gateway_host_ml "${ROOT}/platforms/host/gateway_host.c")
+target_compile_definitions(gateway_host_ml PRIVATE NEBULA_WITH_TFLM=1)
+target_link_libraries(gateway_host_ml PRIVATE nebula_host nebula_model)
+target_compile_options(gateway_host_ml PRIVATE -Wall -Wextra -Werror -pedantic)
+
+# C integration reference linked to the real resident TFLM model.
+add_executable(firmware_lite_demo "${ROOT}/examples/firmware_lite_demo.c")
+target_link_libraries(firmware_lite_demo PRIVATE nebula_host nebula_model)
+target_compile_options(firmware_lite_demo PRIVATE -Wall -Wextra -Werror -pedantic)

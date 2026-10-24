@@ -1,0 +1,4 @@
+00016e60 00000260 B size_bridge_message
+00000000 00016138 B size_gateway
+00016c40 00000220 B size_gateway_event
+00016138 00000b08 B size_gateway_node

@@ -1,0 +1,39 @@
+cmake -S ml -B build/ml -DCMAKE_BUILD_TYPE=Release
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml
+cmake --build build/ml -j4
+gmake[1]: Entering directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml'
+[  2%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/host/radio.c.o
+[  2%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/fw_app.c.o
+[  3%] Building C object CMakeFiles/nebula_host.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/mcu_controller.c.o
+[ 62%] Built target nebula_tflm
+[ 66%] Built target nebula_model
+[ 67%] Linking C static library libnebula_host.a
+[ 97%] Built target nebula_host
+[ 98%] Building C object CMakeFiles/test_ml.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/tests/test_ml.c.o
+[100%] Linking CXX executable test_ml
+[100%] Built target test_ml
+gmake[1]: Leaving directory '/home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml'
+./build/ml/test_ml
+PASS actual TensorFlow Lite Micro: 120/120 holdout; probability max_abs=0 severity max_abs=0.00390625 MAE=0.0439022899; model=6328 B arena_used=2528 B context=20752 B
+PASS model size/integrity, finite input and sampling/feature contract rejection; failed preflight preserves active model
+PASS live node 1: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=0 severity=0.000000 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 2: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=1 severity=0.769531 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 3: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=2 severity=0.808594 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS shared immutable model with independent node interpreters/arenas and unchanged peer results
+PASS local sensor-source INFER Config accepts resident model version and rejects unavailable version without replacing it
+PASS MCU controller RAW/INFERENCE/BOTH with actual TFLM, QoS1 MQTT, continuous and duty-cycled sleep
+PYTHONDONTWRITEBYTECODE=1 /home/seven/post_doc/paper_federative/.venv-tf/bin/python tests/test_ml_gateway.py
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792721796.593092     129 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792721797.674347     129 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/home/seven/post_doc/paper_federative/.venv-tf/lib/python3.11/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+PASS three live MCU InferResult protobuf packets -> original DataCodec; TFLM/TFLite max_abs=0
+PASS original ConfigAck reports actual resident model and negative ACK for unavailable model version

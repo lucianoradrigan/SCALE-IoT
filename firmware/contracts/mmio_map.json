@@ -1,0 +1,30 @@
+{
+  "status": "proposed; legacy subset only implemented in example backend",
+  "base": 1073741824,
+  "register_offsets": {
+    "I2C_CMD": 0,
+    "I2C_ADDR": 4,
+    "I2C_REG": 8,
+    "I2C_LEN": 12,
+    "I2C_STATUS": 20,
+    "I2C_DATA": 64,
+    "LINK_DATA": 256,
+    "LINK_STATUS": 260,
+    "RADIO_TX_LEN": 264,
+    "RADIO_TX_COMMIT": 268,
+    "RADIO_RX_LEN": 272,
+    "RADIO_RX_DATA": 276,
+    "RADIO_RX_POP": 280,
+    "RADIO_STATE": 284,
+    "RADIO_IRQ": 288,
+    "RADIO_ERROR": 292,
+    "TIME_US": 512,
+    "CPU_CYCLES": 516,
+    "TIME_US_HI": 520,
+    "CPU_CYCLES_HI": 524,
+    "POWER_STATE": 528,
+    "WAKE_DEADLINE_LO": 532,
+    "WAKE_DEADLINE_HI": 536,
+    "CONFIG_MAILBOX": 768
+  }
+}

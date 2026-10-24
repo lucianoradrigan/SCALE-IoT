@@ -1,0 +1,19 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/ml-asan
+[ 34%] Built target nebula_host
+[ 93%] Built target nebula_tflm
+[ 96%] Building CXX object CMakeFiles/nebula_model.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/ml_tflm.cc.o
+[ 96%] Building C object CMakeFiles/nebula_model.dir/artifacts/trained_model.c.o
+[ 97%] Linking CXX static library libnebula_model.a
+[ 97%] Built target nebula_model
+[ 98%] Building C object CMakeFiles/test_ml.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/tests/test_ml.c.o
+[100%] Linking CXX executable test_ml
+[100%] Built target test_ml
+PASS actual TensorFlow Lite Micro: 120/120 holdout; probability max_abs=0 severity max_abs=0.00390625 MAE=0.0439022899; model=6328 B arena_used=2528 B context=20752 B
+PASS model size/integrity, finite input and sampling/feature contract rejection; failed preflight preserves active model
+PASS live node 1: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=0 severity=0.000000 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 2: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=1 severity=0.769531 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS live node 3: physical C regressor -> signed binary BMI270/I2C -> actual DSP -> TFLM class=2 severity=0.808594 -> MCU InferResult protobuf -> MQTT PUBACK; invokes=2
+PASS shared immutable model with independent node interpreters/arenas and unchanged peer results
+PASS local sensor-source INFER Config accepts resident model version and rejects unavailable version without replacing it

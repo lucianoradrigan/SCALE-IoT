@@ -1,0 +1,5 @@
+PASS protobuf policy versioning, idempotent duplicate, conflicting/stale rejection, omission preserves policy, node isolation
+PASS remote BOTH + sleep: acknowledged config; BMI engines off + APS verified; MCU/I2C/DSP and radio stop; wake restores policy
+PASS sleep-state duration conservation and datasheet-anchor energy equation; estimate is uncalibrated, not measured
+PASS failed BMI270 suspend blocks MCU sleep; retained policy change applies after wake/reassociation
+PASS BMI270 configuration mode is distinct from suspend; disabling engines alone does not imply lowest consumption

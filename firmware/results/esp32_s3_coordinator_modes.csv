@@ -1,0 +1,7 @@
+telemetry,operation,virtual_us,reads,model_invocations,broker_receipts,mqtt_pubacks,mcu_active_us,mcu_drain_us,mcu_sleep_us,mcu_wake_us,mcu_settle_us,mcu_fault_us,sensor_suspend_us,sensor_both_us,radio_sleep_us,mcu_j,sensor_j,radio_j,total_j,average_power_mw,arena_used_bytes,profile,calibrated
+raw,continuous,12000000,19193,0,13,13,12000000,0,0,0,0,0,0,12000000,0,0.024,0.014796,0.120564984,0.159360984,13.280082,2528,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+raw,duty,12000000,7,0,9,9,11500,4605,11981895,2000,0,0,11981895,18105,11981895,0.0003149917745,9.78094035e-05,0.000563584,0.000976385178,0.0813654315,2528,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+inference,continuous,12000000,19193,9,10,10,12000000,0,0,0,0,0,0,12000000,0,0.024,0.014796,0.120503298,0.159299298,13.2749415,2528,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+inference,duty,12000000,4097,2,6,6,2566125,2296,9430579,1000,0,0,9430579,2569421,9430579,0.0053576883749,0.0032275087407,0.025995528,0.0345807251156,2.88172709,2528,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+both,continuous,12000000,19193,9,22,22,12000000,0,0,0,0,0,0,12000000,0,0.024,0.014796,0.12073446,0.15953046,13.294205,2528,datasheet-sleep-v1-active-synthetic-uncalibrated,0
+both,duty,12000000,4097,2,10,10,2566125,2591,9430284,1000,0,0,9430284,2569716,9430284,0.0053582715604,0.0032278706172,0.02607507,0.0346612121776,2.88843435,2528,datasheet-sleep-v1-active-synthetic-uncalibrated,0

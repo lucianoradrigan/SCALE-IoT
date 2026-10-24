@@ -1,0 +1,4 @@
+# Training/export only; no Python dependency for MCU or native C API invocation.
+tensorflow==2.21.0
+numpy==2.4.6
+protobuf>=6.33.5,<8

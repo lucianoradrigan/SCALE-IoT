@@ -1,0 +1,7 @@
+PASS T01/T02/T07/T11/T19: driver init, deterministic two-node DSP, private state, shared medium
+PASS T03/T09: remote RX -> MCU config -> I2C -> versioned ACK; stale rejection
+PASS T04/T08: 100 Hz reads / 400 Hz ODR, overwrites and invalid windows
+PASS T05(functional snapshot)/T06/T10: bounded faults, unchanged output, queue backpressure
+PASS: signed quantization saturation and monotonic sensor time
+PASS T12/T13/T20: deterministic loss/retry/drop, independent sleep, explicit unavailable ML
+host sizes: app=20688 node=22680 fleet=90760 bytes; not RV32 RAM/stack measurements

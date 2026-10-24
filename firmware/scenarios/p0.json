@@ -1,0 +1,21 @@
+{
+  "platform": "host_mock",
+  "fidelity": "functional_fast",
+  "seed": 42,
+  "virtual_duration_us": 6000000,
+  "scheduler_quantum_us": 125,
+  "physical_period_us": 125,
+  "sensor_acc_odr_hz": 400,
+  "sensor_gyro_odr_hz": 400,
+  "mcu_acquisition_period_us": 2500,
+  "raw_publish_interval_ms": 10,
+  "features_enabled": true,
+  "config_version": 0,
+  "clock_hz": 0,
+  "runs": [
+    {"name": "one_node", "node_count": 1, "loss_per_mille": 0},
+    {"name": "two_nodes", "node_count": 2, "loss_per_mille": 0},
+    {"name": "four_nodes_loss", "node_count": 4, "loss_per_mille": 250}
+  ],
+  "note": "Only node count and loss are CLI parameters; other fields document the compiled P0 profile. CPU cycles and energy are synthetic."
+}

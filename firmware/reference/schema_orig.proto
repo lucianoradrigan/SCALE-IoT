@@ -1,0 +1,267 @@
+syntax = "proto3";
+
+// ------------------------------------------------- CONSTANTES DEL CONTRATO
+//
+// No son mensajes: son números que el firmware y el servidor tienen que
+// conocer igual, y que antes estaban escritos a mano en los dos lados (0x02 en
+// main.c, TYPE_DATA_2 en codec.py...). Acá se definen una vez, y cada lado los
+// toma del código generado:
+//     C       PACKET_TYPE__PACKET_TYPE_DATA_2, PROTOCOL__PROTOCOL_INFER
+//     Python  schema_pb2.PACKET_TYPE_DATA_2,  schema_pb2.PROTOCOL_INFER
+//
+// Ningún mensaje los usa como campo: no cambian nada de lo que viaja.
+
+// Primer byte de los paquetes "tipados" que el device le manda al servidor:
+// [tipo][protobuf]. El ConfigAck es el único que viaja sin ese byte.
+enum PacketType {
+    PACKET_TYPE_NONE = 0;                   // proto3 exige un 0; ningún paquete lo usa
+    PACKET_TYPE_DATA_1 = 1;
+    PACKET_TYPE_DATA_2 = 2;
+    reserved 3;                             // sin uso: el ConfigAck no lleva tipo
+    PACKET_TYPE_DEEP_SLEEP = 4;             // aviso de deep sleep: [0x04]['d']['s']
+    PACKET_TYPE_MODEL_STATUS = 5;
+    PACKET_TYPE_MODEL_CHUNK_REQUEST = 6;
+    PACKET_TYPE_INFER_RESULT = 7;
+}
+
+// Valores de Config.protocol_conf. No se reordenan: están guardados en la
+// tabla config y en la NVS de cada device.
+enum Protocol {
+    PROTOCOL_MQTT = 0;
+    PROTOCOL_UDP = 1;
+    PROTOCOL_TCP = 2;
+    PROTOCOL_BLE = 3;
+    PROTOCOL_INFER = 4;                     // MQTT para transferir un modelo e inferir
+}
+
+// Configuración del dispositivo
+message Config {
+    string id_device = 1;                   // Identificador del dispositivo.
+    int32 config_version = 2;               // Versión configuración. Cada cambio realizado debe incrementar este campo.
+    int32 protocol_conf = 3;                // Protocolo seleccionado: un valor de enum Protocol.
+    int32 acc_sampling = 4;
+    int32 gyro_sensibility = 5;
+    int32 bme688_sampling = 6;
+    uint32 send_interval_s = 7;             // Segundos entre paquetes, para Data_1 y Data_2.
+                                            // 0 = sin espera: tan rápido como dejen el bus y el transporte.
+    uint32 sleep_time_s = 8;                // Tiempo en segundos que se irá a dormir la ESP. Cuando es > 0 se corre el modo discontinuo.
+    int32 sleep_window_size = 9;            // Cantidad de datos que se enviarán antes de irse a deep sleep.
+    int32 tcp_port = 10;
+    int32 udp_port = 11;
+    string host_ip_addr = 12;               // IPv4 de la raspberry (192.168.1.1 por ejemplo)
+    string ssid = 13;                       // Nombre WIFI
+    string passwd = 14;                     // Contraseña WIFI
+    string mqtt_broker = 15;                // URI del broker MQTT (ej: mqtt://host:1883)
+    uint32 time_client = 16;                // Hora
+
+    // 17 lo ocupó env_interval_s, un intervalo propio para Data_1. Los dos
+    // flujos comparten send_interval_s otra vez. Queda reservado para que el
+    // número no se reuse con otro significado: si el intervalo separado vuelve,
+    // vuelve acá.
+    reserved 17;
+
+    // Solo en INFER (protocol_conf = 4). Cambiar de modelo es cambiar de
+    // config: se sube config_version y el handshake de siempre lo entrega.
+    int32 model_version = 18;               // Modelo que debe tener activo. 0 = ninguno.
+    int32 infer_source = 19;                // Qué se infiere: 0 -> features del dataset (fase C1),
+                                            // 1 -> ventanas crudas del dataset (C2), 2 -> sensores propios.
+}
+
+// ACK de configuración
+message ConfigAck {
+    string id_device = 1;
+    int32 config_version = 2;
+    bool applied = 3;
+    uint32 time_client = 4;
+    int32 model_version_active = 5;         // Modelo activo en el device al responder. 0 = ninguno.
+}
+
+// ---------------------------------------------------------------- INFER
+//
+// Transferencia del modelo por MQTT. La conduce el DEVICE: lee el manifiesto
+// y pide los trozos de a uno. Así controla el ritmo (nunca recibe más de lo
+// que alcanza a escribir en flash) y retoma después de un reinicio pidiendo
+// el siguiente al último que guardó.
+//
+//   servidor -> device   /topic/nebulaedge/{id}/model/manifest   ModelManifest, retenido
+//   device -> servidor   /topic/nebulaedge/{id}/model/chunk/req  [0x06][ModelChunkRequest]
+//   servidor -> device   /topic/nebulaedge/{id}/model/chunk      ModelChunk
+//   device -> servidor   /topic/nebulaedge/{id}/model/status     [0x05][ModelStatus]
+
+// La ficha del modelo que le corresponde al device. Todo lo que el device
+// necesita para bajarlo, verificarlo y usarlo.
+message ModelManifest {
+    string id_device = 1;
+    int32 model_version = 2;                // 0 = no hay modelo que bajar.
+    uint32 size_bytes = 3;
+    uint32 chunk_size = 4;                  // Bytes por trozo; el último puede ser más corto.
+    uint32 n_chunks = 5;
+    bytes sha256 = 6;                       // 32 bytes, del .tflite completo.
+
+    // Compatibilidad: si el firmware no sabe calcular estas features, o la
+    // forma no calza, el device rechaza el modelo en vez de inferir basura.
+    uint32 n_features = 7;
+    uint32 n_classes = 8;
+    uint32 window_size = 9;
+    float fs_hz = 10;
+    uint32 feature_set_version = 11;
+
+    // El conversor de TFLite no respeta el orden de salidas de Keras: van
+    // verificadas por modelo, no supuestas.
+    uint32 output_severity_index = 12;
+    uint32 output_fault_index = 13;
+
+    // Estandarización (feature - mean) / std, antes de invocar el modelo.
+    repeated float feat_mean = 14;
+    repeated float feat_std = 15;
+
+    // Autotest: features SIN estandarizar y la salida que dio el int8 en
+    // Python, como [severidad, prob_0, ..., prob_{n_classes-1}].
+    repeated float test_input = 16;
+    repeated float test_output = 17;
+}
+
+message ModelChunkRequest {
+    string id_device = 1;
+    int32 model_version = 2;
+    uint32 chunk_index = 3;
+}
+
+message ModelChunk {
+    int32 model_version = 1;
+    uint32 chunk_index = 2;
+    uint32 offset = 3;                      // chunk_index * chunk_size: escribir ahí es idempotente.
+    bytes data = 4;
+}
+
+enum ModelState {
+    MODEL_STATE_NONE = 0;                   // Sin modelo activo ni en curso.
+    MODEL_STATE_RECEIVING = 1;
+    MODEL_STATE_VERIFYING = 2;
+    MODEL_STATE_READY = 3;                  // model_version es el ACTIVO.
+    MODEL_STATE_FAILED = 4;                 // El nuevo se descartó; sigue el anterior, si había.
+}
+
+enum ModelError {
+    MODEL_ERROR_NONE = 0;
+    MODEL_ERROR_TOO_BIG = 1;                // No cabe en la ranura.
+    MODEL_ERROR_INCOMPATIBLE = 2;           // features, forma o feature_set_version no calzan.
+    MODEL_ERROR_FLASH = 3;
+    MODEL_ERROR_HASH = 4;
+    MODEL_ERROR_LOAD = 5;                   // TFLM no lo pudo cargar (versión, op no registrada).
+    MODEL_ERROR_ARENA = 6;                  // AllocateTensors no cupo en la arena.
+    MODEL_ERROR_SELFTEST = 7;               // La salida no calza con test_output.
+}
+
+// Estado del device en INFER. Se manda en cada cambio de estado y también
+// periódicamente: en INFER no hay telemetría, así que es esto lo que le dice
+// al servidor que el device sigue vivo y qué config tiene aplicada.
+message ModelStatus {
+    string id_device = 1;
+    int32 model_version = 2;                // El que se está bajando, o el activo si READY.
+    ModelState state = 3;
+    uint32 chunks_received = 4;
+    ModelError error = 5;
+    int32 config_version_applied = 6;
+    uint32 time_client = 7;
+    int32 model_version_active = 8;         // El que se usa para inferir. 0 = ninguno.
+
+    // Del modelo cargado en TFLM (fase B). En 0 mientras no haya uno cargado.
+    float selftest_max_error = 9;           // Mayor |salida device - salida Python| en el autotest.
+    uint32 arena_used_bytes = 10;           // Lo que de verdad usó AllocateTensors.
+    uint32 invoke_us = 11;                  // Lo que tardó la última inferencia.
+}
+
+// Paquete de datos 1: telemetría ambiental (BME688).
+//
+// Va en su propio mensaje porque su ritmo natural es otro: la temperatura, la
+// presión y la humedad cambian en segundos o minutos, no en milisegundos.
+// Enviarla al ritmo del acelerómetro era gastar ancho de banda y batería en
+// repetir el mismo valor. Conserva el nombre Data_1 del contrato original.
+message Data_1 {
+    string id_device = 1;
+    float temperature = 2;
+    int32 press = 3;
+    int32 hum = 4;
+    float co = 5;                           // OJO: hoy guarda la resistencia de gas cruda del BME688, no CO.
+    int32 config_version_applied = 6;
+    uint32 time_client = 7;
+}
+
+// Paquete de datos 2: telemetría inercial (BMI270 + BMM350).
+//
+// Los tres sensores comparten el ritmo rápido, que es el que manda en este
+// mensaje. El magnetómetro vive acá y no en Data_1 porque se configura al
+// mismo ODR que el acelerómetro. Conserva el nombre Data_2 del contrato
+// original.
+message Data_2 {
+    string id_device = 1;
+    float acc_x = 2;
+    float acc_y = 3;
+    float acc_z = 4;
+    float gyr_x = 5;
+    float gyr_y = 6;
+    float gyr_z = 7;
+    float mag_x = 8;
+    float mag_y = 9;
+    float mag_z = 10;
+    int32 config_version_applied = 11;
+    uint32 time_client = 12;
+}
+
+// ------------------------------------------------- INFER: inferencia (fase C)
+//
+// Para probar el modelo EN el device con datos que no vio al entrenar: el
+// servidor manda una ventana del set de test, el device infiere y responde, y
+// el servidor guarda la respuesta junto a la verdad (tabla inference_result).
+// Uno a la vez: el servidor no manda el siguiente hasta tener la respuesta o
+// darla por perdida.
+//
+//   servidor -> device   /topic/nebulaedge/{id}/infer/req     InferRequest
+//   device -> servidor   /topic/nebulaedge/{id}/infer/result  [0x07][InferResult]
+//
+// Un InferResult también puede llegar SIN pedido: con infer_source = 2 el
+// device clasifica las ventanas de sus propios sensores y publica cada
+// resultado con request_id = 0 e input_kind = INFER_INPUT_SENSOR. No hay
+// verdad con qué compararlo; el servidor lo guarda igual.
+
+// Sobre qué se infirió. Los mismos valores que infer_source de la config y que
+// input_kind de inference_result.
+enum InferInput {
+    INFER_INPUT_FEATURES = 0;               // C1: features que mandó el servidor.
+    INFER_INPUT_WINDOW = 1;                 // C2: ventana cruda que mandó el servidor.
+    INFER_INPUT_SENSOR = 2;                 // Ventana de los sensores del device, sin pedido.
+}
+
+message InferRequest {
+    uint64 request_id = 1;
+    int32 model_version = 2;                // El que el servidor espera activo; si no es, el device no infiere.
+    repeated float features = 3;            // C1: features SIN estandarizar (las estandariza el device).
+    repeated float window = 4;              // C2: muestras crudas; el device calcula las features.
+    float rpm = 5;                          // C2: para las bandas de orden.
+    float fs_hz = 6;                        // C2.
+}
+
+enum InferStatus {
+    INFER_STATUS_OK = 0;
+    INFER_STATUS_NO_MODEL = 1;              // No hay modelo cargado en TFLM.
+    INFER_STATUS_WRONG_MODEL = 2;           // El cargado no es el que pide el servidor.
+    INFER_STATUS_BAD_INPUT = 3;             // Ni features ni ventana de la forma esperada.
+    INFER_STATUS_FAILED = 4;                // TFLM falló al invocar.
+}
+
+message InferResult {
+    string id_device = 1;
+    uint64 request_id = 2;                  // 0 = sin pedido (INFER_INPUT_SENSOR).
+    int32 model_version = 3;
+    InferStatus status = 4;
+    float severity = 5;
+    repeated float probs = 6;
+    uint32 pred_fault = 7;                  // argmax de probs.
+    uint32 feature_us = 8;                  // C2: cálculo de features en el device. 0 en C1.
+    uint32 inference_us = 9;
+    int32 config_version_applied = 10;
+    uint32 time_client = 11;                // Al terminar de inferir; con sensores, ~el fin de la ventana.
+    repeated float features = 12;           // C2: las que calculó el device, para compararlas con Python.
+    InferInput input_kind = 13;
+}

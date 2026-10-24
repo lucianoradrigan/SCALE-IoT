@@ -1,0 +1,126 @@
+{
+  "target": "ESP32-S3 / 16 MiB flash / no PSRAM / 160 MHz",
+  "module_assumption": "ESP32-S3-WROOM-1-N16; no board identity detected",
+  "date": "2026-10-23",
+  "build_directory": "build/esp32_16mb_buffered",
+  "binary_bytes": 260560,
+  "binary_sha256": "2c535c996c72404c70b92e7e5e4c9ff8f55053ef1a2d8add48479be59fce3971",
+  "map_sha256": "59a6bae35ed8f7758a792d821c3c4ed9632f1d773c637e611936b8d3fe1f61b9",
+  "physical_flash_bytes": 16777216,
+  "physical_sram_bytes": 524288,
+  "application_partition_bytes": 1048576,
+  "image_percent_of_physical_flash": 1.5530586242675781,
+  "image_percent_of_application_partition": 24.84893798828125,
+  "linked_memory": {
+    "Flash Code": {
+      "name": "Flash Code",
+      "total": 0,
+      "used": 144160,
+      "free": 0,
+      "parts": {
+        ".text": {
+          "size": 144160
+        }
+      }
+    },
+    "DIRAM": {
+      "name": "DIRAM",
+      "total": 341760,
+      "used": 87381,
+      "free": 254379,
+      "parts": {
+        ".bss": {
+          "size": 45328
+        },
+        ".text": {
+          "size": 29883
+        },
+        ".data": {
+          "size": 12170
+        }
+      }
+    },
+    "Flash Data": {
+      "name": "Flash Data",
+      "total": 0,
+      "used": 57804,
+      "free": 0,
+      "parts": {
+        ".rodata": {
+          "size": 57532
+        },
+        ".appdesc": {
+          "size": 256
+        },
+        ".tdata": {
+          "size": 16
+        }
+      }
+    },
+    "IRAM": {
+      "name": "IRAM",
+      "total": 16384,
+      "used": 16384,
+      "free": 0,
+      "parts": {
+        ".text": {
+          "size": 15356
+        },
+        ".vectors": {
+          "size": 1028
+        }
+      }
+    },
+    "RTC SLOW": {
+      "name": "RTC SLOW",
+      "total": 8192,
+      "used": 36,
+      "free": 8156,
+      "parts": {
+        ".force_slow": {
+          "size": 36
+        }
+      }
+    },
+    "RTC FAST": {
+      "name": "RTC FAST",
+      "total": 8192,
+      "used": 24,
+      "free": 8168,
+      "parts": {
+        ".rtc_reserved": {
+          "size": 24
+        }
+      }
+    }
+  },
+  "target_abi_sizes_bytes": {
+    "acquisition": 48,
+    "command": 44,
+    "controller": 560,
+    "dsp": 12292,
+    "fw_app": 21464,
+    "ml_context": 20736,
+    "policy": 52,
+    "radio_queue": 2344,
+    "sensor": 656,
+    "services": 240
+  },
+  "linked_symbol_sizes_bytes": {
+    "app": 21464,
+    "model": 20736,
+    "nebula_model_data": 6328,
+    "sensor": 656
+  },
+  "static_main_sram_total_bytes": 103765,
+  "dynamic_heap_peak_bytes": null,
+  "stack_high_water_mark_bytes": null,
+  "main_task_configured_stack_bytes": 8192,
+  "model_bytes": 6328,
+  "limitations": [
+    "Compiled functional virtual-sensor fixture, not flashed",
+    "Physical Wi-Fi/MQTT and remote Config receiver are not linked into this target fixture",
+    "Host mode energy uses synthetic active MCU/radio terms; not ESP32 power measurement",
+    "Linker free memory is not measured free heap; task stacks and dynamic allocations remain"
+  ]
+}

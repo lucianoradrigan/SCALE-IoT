@@ -1,0 +1,56 @@
+syntax = "proto3";
+package nebula.testbench.v1;
+
+// Wire-compatible extension of original Config and ConfigAck. Field numbers
+// 1-19 / 1-5 retain their original meanings; the original repository is intact.
+enum Telemetry { TELEMETRY_UNSPECIFIED = 0; RAW = 1; INFERENCE = 2; BOTH = 3; }
+enum Communication { LIVE = 0; SD_ONLY = 1; STORE_FORWARD = 2; }
+enum Operation { CONTINUOUS = 0; DUTY_CYCLED = 1; }
+message McuPolicy {
+    uint32 version = 1; // 1: live policy; 2: SD communication scheduling.
+    Telemetry telemetry = 2;
+    Operation operation = 3;
+    uint32 cycles_per_wake = 4;
+    uint32 sleep_time_s = 5;
+    uint32 max_awake_ms = 6;
+    uint32 inference_every_windows = 7;
+    uint32 inference_interval_ms = 8;
+    bool publish_features = 9;
+    Communication communication = 10;
+    uint32 upload_interval_ms = 11;
+    uint32 upload_window_ms = 12;
+    uint32 upload_max_records = 13;
+    uint32 upload_threshold_records = 14;
+}
+message Config {
+    string id_device = 1;
+    int32 config_version = 2;
+    int32 protocol_conf = 3;
+    int32 acc_sampling = 4;
+    int32 gyro_sensibility = 5;
+    int32 bme688_sampling = 6;
+    uint32 send_interval_s = 7;
+    uint32 sleep_time_s = 8;
+    int32 sleep_window_size = 9;
+    int32 tcp_port = 10;
+    int32 udp_port = 11;
+    string host_ip_addr = 12;
+    string ssid = 13;
+    string passwd = 14;
+    string mqtt_broker = 15;
+    uint32 time_client = 16;
+    reserved 17;
+    int32 model_version = 18;
+    int32 infer_source = 19;
+    McuPolicy mcu_policy = 20;
+}
+message ConfigAck {
+    string id_device = 1;
+    int32 config_version = 2; // Requested version; inspect applied and active.
+    bool applied = 3;
+    uint32 time_client = 4;
+    int32 model_version_active = 5;
+    McuPolicy mcu_policy_active = 6;
+    uint32 config_version_active = 7;
+    uint32 policy_supported_version = 8;
+}

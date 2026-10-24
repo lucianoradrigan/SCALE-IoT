@@ -1,0 +1,17 @@
+ID,Level,Stimulus,Expected result,Status
+T01,CPU,I2C CHIP_ID=0x24,Initialize virtual BMI270,HOST PASS
+T02,CPU,I2C CHIP_ID incorrect,Reject with FW_E_ID,HOST PASS
+T03,Sensor,STATUS DRDY=0,FW_NO_DATA and sample unchanged,HOST PASS
+T04,Sensor,I2C data read error,FW_E_IO and sample unchanged,HOST PASS
+T05,Sensor,Raw -16384 at accel 8g,-39.2266 m/s2 within tolerance,HOST PASS
+T06,DSP,2048-sample synthetic sine,One feature frame after window,HOST PASS
+T07,DSP,Python reference synthetic windows,20-feature parity rtol 0.005,HOST PASS
+T08,Bus,I2C NACK at setup,No init and error propagates,RTL TODO
+T09,Bus,I2C master busy timeout,HAL returns FW_E_TIMEOUT,RTL TODO
+T10,Bus,Sensor register sample changes during burst,Coherent snapshot at 0x0C..0x17,RTL TODO
+T11,Link,TX FIFO backpressure,Preserve frame ordering and CRC,RTL TODO
+T12,Link,Gateway packet loss,Preserve local features and count link loss,RTL TODO
+T13,CPU,Counter virtual time wraps around,No invalid sample scheduling,RTL TODO
+T14,Scale,1 to 64 nodes active,Monitor timing LUT BRAM queue occupancy,RTL TODO
+T15,ML,Valid INT8 model self-test,Match original TFLM output,NOT IMPLEMENTED
+T16,Physical,Matched trace physical vs RTL,Report p95 and power-error confidence interval,NOT VALIDATED

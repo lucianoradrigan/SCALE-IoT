@@ -1,0 +1,7 @@
+PASS original config semantics: equal-version ACK, stale rejection, fresh/retained clock, node isolation
+PASS transactional config failure and bounded recovery; independent acquisition rate and DSP gap guard
+PASS send-window sleep notice, sensor suspend, persistent wake config, CRC rejection, state-time conservation
+PASS failed data sends count toward sleep; malformed command preserves destination
+PASS radio ACK wait/disconnection, per-block state conservation and decomposed energy estimate
+PASS actual PWR_CTRL gyro bit and exact 3200-Hz rational schedule
+PASS queued sample descriptors retain range and config version across reconfiguration

@@ -1,0 +1,37 @@
+Executing action: all (aliases: build)
+Running ninja in directory /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32
+Executing "ninja all"...
+[1/17] Building C object esp-idf/main/CMakeFiles/nebula_model.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/ml/artifacts/trained_model.c.obj
+[2/17] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/acquisition.c.obj
+[3/17] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/fw_control.c.obj
+[4/17] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/mcu_controller.c.obj
+[5/17] Performing build step for 'bootloader'
+[1/1] cd /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32/bootloader && /home/seven/.espressif/tools/python/v6.0.2/venv/bin/python /home/seven/.espressif/v6.0.2/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32/bootloader/bootloader.bin
+Bootloader binary size 0x5240 bytes. 0x2dc0 bytes (36%) free.
+[6/17] No install step for 'bootloader'
+[7/17] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/app_main.c.obj
+[8/17] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/config_service.c.obj
+[9/17] Completed 'bootloader'
+[10/17] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/fw_app.c.obj
+[11/17] Building CXX object esp-idf/main/CMakeFiles/nebula_model.dir/home/seven/post_doc/FPGA/nebula-fpga-testbench/src/ml_tflm.cc.obj
+[12/17] Linking CXX static library esp-idf/main/libnebula_model.a
+[13/17] Linking C static library esp-idf/main/libmain.a
+[14/17] Generating esp-idf/esp_system/ld/sections.ld
+[15/17] Linking CXX executable nebula_sensor_inference.elf
+[16/17] Generating binary image from built executable
+esptool v5.3.1
+Creating ESP32-S3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S3 image.
+Generated /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32/nebula_sensor_inference.bin
+[17/17] cd /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32 && /home/seven/.espressif/tools/python/v6.0.2/venv/bin/python /home/seven/.espressif/v6.0.2/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32/partition_table/partition-table.bin /home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32/nebula_sensor_inference.bin
+nebula_sensor_inference.bin binary size 0x3f840 bytes. Smallest app partition is 0x100000 bytes. 0xc07c0 bytes (75%) free.
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 4MB --flash-freq 80m 0x0 build/esp32/bootloader/bootloader.bin 0x8000 build/esp32/partition_table/partition-table.bin 0x10000 build/esp32/nebula_sensor_inference.bin
+or from the "/home/seven/post_doc/FPGA/nebula-fpga-testbench/build/esp32" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash "@flash_args"
