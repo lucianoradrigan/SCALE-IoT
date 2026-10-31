@@ -28,3 +28,4 @@ tests/test_proto_policy
 tests/test_mcu_controller
 platforms/host/gateway_host
 platforms/host/policy_sleep_scenario
+tests/test_features_int

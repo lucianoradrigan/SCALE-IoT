@@ -89,6 +89,10 @@ fw_status_t bmi270_min_read(bmi270_dev_t *dev,bmi270_sample_t *out){
     dev->gyro_ready_seen=1;*out=tmp;return FW_OK;
 }
 
+float bmi270_min_acc_ms2_per_lsb(const bmi270_dev_t *dev) {
+    return ((float)dev->acc_range_g/32768.0f)*G0;
+}
+
 fw_status_t bmi270_min_suspend(bmi270_dev_t *dev) {
     if(!dev)return FW_E_ARG;
     dev->configured=0;dev->suspended=0;dev->gyro_ready_seen=0;

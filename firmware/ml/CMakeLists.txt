@@ -20,6 +20,10 @@ add_executable(test_ml "${ROOT}/tests/test_ml.c")
 target_link_libraries(test_ml PRIVATE nebula_host nebula_model)
 target_compile_options(test_ml PRIVATE -UNDEBUG -Wall -Wextra -Werror -pedantic)
 
+add_executable(test_features_int_ml "${ROOT}/tests/test_features_int_ml.c")
+target_link_libraries(test_features_int_ml PRIVATE nebula_host nebula_model)
+target_compile_options(test_features_int_ml PRIVATE -UNDEBUG -Wall -Wextra -Werror -pedantic)
+
 add_executable(report_mcu_modes "${ROOT}/ml/report_mcu_modes.c")
 target_link_libraries(report_mcu_modes PRIVATE nebula_host nebula_model)
 target_compile_options(report_mcu_modes PRIVATE -UNDEBUG -Wall -Wextra -Werror -pedantic)

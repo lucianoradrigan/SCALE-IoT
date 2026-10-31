@@ -128,10 +128,11 @@ fw_status_t fw_app_step(fw_app_t *app){
             if(managed)fw_mcu_publication(app,1);}
     }
     if(app->cfg.features_mode==2)return tx_status;
-    app->window[app->window_fill++]=s.acc_ms2[0];
+    app->window[app->window_fill++]=s.acc_raw[0];
     if(app->window_fill!=FEATURES_WINDOW_SIZE)return tx_status;
     uint32_t t0=fw_cpu_cycles();
-    if(features_extract_ctx(&app->dsp,app->window,FEATURES_WINDOW_SIZE,app->cfg.fs_hz,
+    if(features_extract_raw(&app->dsp,app->window,FEATURES_WINDOW_SIZE,
+                        bmi270_min_acc_ms2_per_lsb(&app->imu),app->cfg.fs_hz,
                         app->cfg.rpm,app->features)!=0){app->window_fill=0;return FW_E_ARG;}
     app->last_window_cycles=fw_cpu_cycles()-t0;
     uint8_t feat_bytes[FEATURES_COUNT*4];

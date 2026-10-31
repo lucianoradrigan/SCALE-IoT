@@ -44,4 +44,6 @@ fw_status_t bmi270_min_reconfigure(bmi270_dev_t *dev,const bmi270_settings_t *se
  * before declaring suspend. Physical port must supply Bosch bus delays. */
 fw_status_t bmi270_min_suspend(bmi270_dev_t *dev);
 fw_status_t bmi270_min_read(bmi270_dev_t *dev,bmi270_sample_t *out);
+/* m/s^2 per accelerometer LSB at the current range: acc_ms2 = acc_raw * this. */
+float bmi270_min_acc_ms2_per_lsb(const bmi270_dev_t *dev);
 #endif

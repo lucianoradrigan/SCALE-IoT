@@ -3,14 +3,14 @@ CFLAGS ?= -std=c11 -Wall -Wextra -Werror -pedantic -O2
 CPPFLAGS += -Iinclude -Icomponents/signal_source -Icomponents/sensor -Icomponents/sd
 LDLIBS += -lm
 HEADERS = $(shell find include components platforms/host -name "*.h")
-OBJ = components/concentrator/fleet_gateway.c components/mcu/storage/fw_sd_spool.c components/mcu/coordinator/fw_communications.c components/mcu/storage/fw_sd_record.c components/mcu/storage/fw_sd_spi.c components/mcu/coordinator/mcu_controller.c components/radio/wifi_station.c components/radio/mqtt_session.c components/radio/virtual_medium.c components/mcu/storage/checkpoint.c components/sensor/bmi270_profile.c components/mcu/protocol/fw_protobuf.c components/mcu/instrumentation/energy_model.c components/mcu/instrumentation/device_clock.c components/mcu/protocol/config_service.c components/mcu/coordinator/power_policy.c components/radio/radio_link.c components/mcu/acquisition/acquisition.c components/mcu/acquisition/bmi270_min.c components/mcu/coordinator/fw_app.c components/mcu/protocol/fw_packets.c components/mcu/dsp/nebulaedge_features.c components/mcu/protocol/fw_control.c
+OBJ = components/concentrator/fleet_gateway.c components/mcu/storage/fw_sd_spool.c components/mcu/coordinator/fw_communications.c components/mcu/storage/fw_sd_record.c components/mcu/storage/fw_sd_spi.c components/mcu/coordinator/mcu_controller.c components/radio/wifi_station.c components/radio/mqtt_session.c components/radio/virtual_medium.c components/mcu/storage/checkpoint.c components/sensor/bmi270_profile.c components/mcu/protocol/fw_protobuf.c components/mcu/instrumentation/energy_model.c components/mcu/instrumentation/device_clock.c components/mcu/protocol/config_service.c components/mcu/coordinator/power_policy.c components/radio/radio_link.c components/mcu/acquisition/acquisition.c components/mcu/acquisition/bmi270_min.c components/mcu/coordinator/fw_app.c components/mcu/protocol/fw_packets.c components/mcu/dsp/nebulaedge_features.c components/mcu/dsp/nebulaedge_features_int.c components/mcu/protocol/fw_control.c
 .PHONY: all test clean parity scenario
 all: test
 tests/test_fw: $(OBJ) tests/test_fw.c tests/mock_hal.c tests/mock_hal.h $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -Itests $(OBJ) tests/mock_hal.c tests/test_fw.c -o $@ $(LDLIBS)
 tests/test_config: $(OBJ) tests/test_config.c tests/mock_hal.c tests/mock_hal.h $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -Itests $(OBJ) tests/mock_hal.c tests/test_config.c -o $@ $(LDLIBS)
-test: tests/test_fleet_gateway tests/test_store_forward tests/test_sd_spi tests/test_proto_policy tests/test_mcu_controller tests/test_wifi_mqtt persistence-test tests/test_radio_power tests/test_fw tests/test_config tests/test_p0 tests/test_services tests/test_inertial_pipeline tests/test_bmi270_ranges
+test: tests/test_fleet_gateway tests/test_store_forward tests/test_sd_spi tests/test_proto_policy tests/test_mcu_controller tests/test_wifi_mqtt persistence-test tests/test_radio_power tests/test_fw tests/test_config tests/test_p0 tests/test_services tests/test_inertial_pipeline tests/test_bmi270_ranges tests/test_features_int
 	./tests/test_fleet_gateway
 	./tests/test_store_forward
 	./tests/test_sd_spi
@@ -24,8 +24,9 @@ test: tests/test_fleet_gateway tests/test_store_forward tests/test_sd_spi tests/
 	./tests/test_services
 	./tests/test_inertial_pipeline
 	./tests/test_bmi270_ranges
+	./tests/test_features_int
 clean:
-	rm -f platforms/host/gateway_host tests/test_fleet_gateway tests/test_store_forward tests/test_sd_spi platforms/host/policy_sleep_scenario tests/test_proto_policy tests/test_mcu_controller platforms/host/network_scenario tests/test_wifi_mqtt tests/checkpoint_restart tests/test_radio_power tests/test_fw tests/test_config tests/test_p0 tests/test_services tests/gateway_roundtrip tests/test_inertial_pipeline tests/test_bmi270_ranges platforms/host/scenario platforms/host/pipeline_demo
+	rm -f platforms/host/gateway_host tests/test_fleet_gateway tests/test_store_forward tests/test_sd_spi platforms/host/policy_sleep_scenario tests/test_proto_policy tests/test_mcu_controller platforms/host/network_scenario tests/test_wifi_mqtt tests/checkpoint_restart tests/test_radio_power tests/test_fw tests/test_config tests/test_p0 tests/test_services tests/gateway_roundtrip tests/test_inertial_pipeline tests/test_bmi270_ranges tests/test_features_int platforms/host/scenario platforms/host/pipeline_demo
 
 HOST = platforms/host/store_forward.c components/sd/sd_spi_model.c platforms/host/sd_node.c components/signal_source/inertial_regressor.c components/sensor/sensor.c platforms/host/radio.c platforms/host/hal_host.c platforms/host/fleet.c platforms/host/checkpoint_file.c platforms/host/network.c
 tests/test_p0: $(OBJ) $(HOST) tests/test_p0.c components/mcu/inference/ml_backend.c $(HEADERS)
@@ -65,6 +66,8 @@ include/fw_proto_fields.h: reference/schema_orig.proto contracts/mcu_policy.prot
 .PHONY: range-sweep
 tests/test_bmi270_ranges: $(OBJ) $(HOST) tests/test_bmi270_ranges.c $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -Iplatforms/host $(OBJ) $(HOST) tests/test_bmi270_ranges.c -o $@ $(LDLIBS)
+tests/test_features_int: $(OBJ) $(HOST) components/signal_source/inertial_training_profiles.c tests/test_features_int.c $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Iplatforms/host $(OBJ) $(HOST) components/signal_source/inertial_training_profiles.c tests/test_features_int.c -o $@ $(LDLIBS)
 range-sweep: tests/test_bmi270_ranges
 	./tests/test_bmi270_ranges --csv
 
@@ -96,6 +99,7 @@ ml-build:
 	cmake --build build/ml -j4
 ml-test: ml-build
 	./build/ml/test_ml
+	./build/ml/test_features_int_ml
 	PYTHONDONTWRITEBYTECODE=1 $(ML_PYTHON) tests/test_ml_gateway.py
 ml-data: ml/generate_dataset
 	./ml/generate_dataset > ml/artifacts/dataset.csv

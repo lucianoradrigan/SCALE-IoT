@@ -20,7 +20,7 @@ elf = build / 'nebula_sensor_inference.elf'
 binary = build / 'nebula_sensor_inference.bin'
 sizefile = out / f'{args.output_prefix}_size.json'
 subprocess.run([args.idf_python, '-m', 'esp_idf_size', '--format', 'json2', str(mapfile), '-o', str(sizefile)], check=True)
-objects = {'fw_app':'fw_app_t', 'ml_context':'ml_context_t', 'dsp':'features_context_t',
+objects = {'fw_app':'fw_app_t', 'ml_context':'ml_context_t', 'dsp':'features_raw_context_t',
            'policy':'fw_mcu_policy_t', 'controller':'fw_mcu_runtime_t', 'sensor':'sensor_t',
            'services':'fw_services_t', 'acquisition':'fw_acquisition_t',
            'radio_queue':'fw_radio_queue_t', 'command':'fw_node_command_t'}

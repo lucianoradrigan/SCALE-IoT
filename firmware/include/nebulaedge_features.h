@@ -2,6 +2,7 @@
 #define NEBULAEDGE_FEATURES
 
 #include <stddef.h>
+#include <stdint.h>
 
 /* Port a C de ml/features.py: 20 features de vibración a partir de una ventana
  * cruda. Python es la REFERENCIA; esto tiene que dar lo mismo, porque el
@@ -32,5 +33,16 @@ typedef struct {
 int features_extract_ctx(features_context_t *ctx, const float *x, size_t n,
                          float fs_hz, float rpm, float out[FEATURES_COUNT]);
 int features_extract(const float *x, size_t n, float fs_hz, float rpm, float out[FEATURES_COUNT]);
+
+/* La misma extracción en enteros, para el nodo (nebulaedge_features_int.c):
+ * `x` son las cuentas int16 crudas del eje y `ms2_per_lsb` la sensibilidad
+ * con que el driver las pasa a m/s^2 (bmi270_min_acc_ms2_per_lsb). Devuelve
+ * las mismas 20 features en las mismas unidades, sin FPU para la ventana.
+ * Contexto de 8 KB en vez de 12, y la ventana int16 ocupa la mitad. */
+typedef struct {
+    int32_t z[FEATURES_WINDOW_SIZE];
+} features_raw_context_t;
+int features_extract_raw(features_raw_context_t *ctx, const int16_t *x, size_t n,
+                         float ms2_per_lsb, float fs_hz, float rpm, float out[FEATURES_COUNT]);
 
 #endif
