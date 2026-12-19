@@ -50,7 +50,7 @@ int main(void){
     assert(closef(app.features[0],0.18f*8.0f*9.80665f/sqrtf(2.0f),0.01f));
     assert(app.i2c_failures==0 && app.no_data==1);
     float out[FEATURES_COUNT]={0};
-    assert(features_extract(app.window,2047,400.0f,1800.0f,out)==-1);
+    assert(features_extract_i16(&app.dsp,app.window,2047,app.window_scale,400.0f,1800.0f,out)==-1);
     printf("PASS: CRC, chip ID, init, DRDY, I2C fault, conversion, 2048-window DSP, sample and feature frames\n");
     printf("samples=%u features=%u features_RMS=%.5f m/s2\n",
         mock_sample_packets,mock_features_packets,app.features[0]);

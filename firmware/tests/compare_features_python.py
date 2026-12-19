@@ -1,4 +1,4 @@
-"""Compare *unaltered* C NebulaEdge DSP against upstream Python using synthetic data.
+"""Compare the C NebulaEdge DSP (float and int16-count entry points) against upstream Python.
 
 Run from package root: python3 tests/compare_features_python.py
 Uses upstream reference copied by the audit in reference/features_orig.py.
@@ -41,3 +41,21 @@ with tempfile.TemporaryDirectory() as td:
         assert np.allclose(py, c, rtol=0.005, atol=0.00005), (i, max_abs, py, c)
         print(f'case {i}: max abs={max_abs:.9g}')
     print(f'PASS Python-vs-C synthetic parity (max abs = {worst_abs:.9g})')
+    # MCU path: raw int16 counts + scale per count; Python sees the same physical values.
+    lib.features_extract_i16.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int16), ctypes.c_size_t,
+                                         ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.POINTER(ctypes.c_float)]
+    lib.features_extract_i16.restype = ctypes.c_int
+    ctx = ctypes.create_string_buffer(16384)
+    scale = np.float32(8 / 32768 * 9.80665)
+    worst_abs = 0.0
+    for i, w in enumerate(samples):
+        counts = np.clip(np.round(w * 30 / scale), -32768, 32767).astype(np.int16)
+        rc = lib.features_extract_i16(ctypes.addressof(ctx), counts.ctypes.data_as(ctypes.POINTER(ctypes.c_int16)),
+                                      2048, scale, 1600.0, 1800.0, out)
+        assert rc == 0
+        py = ref.extract(counts.astype(np.float32) * scale, 1600.0, 1800.0)
+        c = np.array(list(out), dtype=np.float32)
+        max_abs = float(np.max(np.abs(np.asarray(py) - c)))
+        worst_abs = max(worst_abs, max_abs)
+        assert np.allclose(py, c, rtol=0.005, atol=0.00005), (i, max_abs, py, c)
+    print(f'PASS Python-vs-C int16-count parity (max abs = {worst_abs:.9g})')

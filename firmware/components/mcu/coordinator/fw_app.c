@@ -128,10 +128,15 @@ fw_status_t fw_app_step(fw_app_t *app){
             if(managed)fw_mcu_publication(app,1);}
     }
     if(app->cfg.features_mode==2)return tx_status;
-    app->window[app->window_fill++]=s.acc_ms2[0];
+    /* Integer window: the DSP scales once per window, not per sample. A range
+     * change mid-window restarts it so no window mixes two scales. */
+    const float scale=bmi270_acc_scale(&app->imu);
+    if(app->window_fill&&scale!=app->window_scale)app->window_fill=0;
+    if(!app->window_fill)app->window_scale=scale;
+    app->window[app->window_fill++]=s.acc_raw[0];
     if(app->window_fill!=FEATURES_WINDOW_SIZE)return tx_status;
     uint32_t t0=fw_cpu_cycles();const uint64_t feature_t0=fw_time64_us();
-    if(features_extract_ctx(&app->dsp,app->window,FEATURES_WINDOW_SIZE,app->cfg.fs_hz,
+    if(features_extract_i16(&app->dsp,app->window,FEATURES_WINDOW_SIZE,app->window_scale,app->cfg.fs_hz,
                         app->cfg.rpm,app->features)!=0){app->window_fill=0;return FW_E_ARG;}
     app->last_window_cycles=fw_cpu_cycles()-t0;
     /* Device time, not cycle proxies: 0 (omitted) where time is virtual. */

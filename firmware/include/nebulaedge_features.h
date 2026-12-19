@@ -2,6 +2,7 @@
 #define NEBULAEDGE_FEATURES
 
 #include <stddef.h>
+#include <stdint.h>
 
 /* Port a C de ml/features.py: 20 features de vibración a partir de una ventana
  * cruda. Python es la REFERENCIA; esto tiene que dar lo mismo, porque el
@@ -22,14 +23,19 @@
 /* Calcula las features de `x` (FEATURES_WINDOW_SIZE muestras) en `out`.
  * Devuelve 0, o -1 si `n` no es FEATURES_WINDOW_SIZE.
  *
- * No es reentrante: usa un buffer estático de 12 KB para las FFT, en vez de
+ * No es reentrante: usa un buffer estático de ~14 KB (FFT + tablas), en vez de
  * pedirlos al heap en cada llamada (en INFER el bloque contiguo libre ronda
  * los 30 KB). Se llama desde una sola task. */
 typedef struct {
     float z[2048], tw[1024];
+    float sin_q[FEATURES_WINDOW_SIZE / 4 + 1];  /* Hann y twiddles de recombinación */
     int tw_ready;
 } features_context_t;
 int features_extract_ctx(features_context_t *ctx, const float *x, size_t n,
+                         float fs_hz, float rpm, float out[FEATURES_COUNT]);
+/* Igual, desde cuentas crudas int16 del sensor; `scale` = unidad física por
+ * cuenta (p. ej. m/s^2). Sumas enteras exactas, sin conversión por muestra. */
+int features_extract_i16(features_context_t *ctx, const int16_t *x, size_t n, float scale,
                          float fs_hz, float rpm, float out[FEATURES_COUNT]);
 int features_extract(const float *x, size_t n, float fs_hz, float rpm, float out[FEATURES_COUNT]);
 

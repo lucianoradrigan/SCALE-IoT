@@ -83,12 +83,14 @@ fw_status_t bmi270_min_read(bmi270_dev_t *dev,bmi270_sample_t *out){
       uint16_t ug=(uint16_t)b[6+2*i]|((uint16_t)b[7+2*i]<<8);
       tmp.acc_raw[i]=(int16_t)(ua<32768u?(int32_t)ua:(int32_t)ua-65536);
       tmp.gyr_raw[i]=(int16_t)(ug<32768u?(int32_t)ug:(int32_t)ug-65536);
-      tmp.acc_ms2[i]=(float)tmp.acc_raw[i]*((float)dev->acc_range_g/32768.0f)*G0;
-      tmp.gyr_rads[i]=(float)tmp.gyr_raw[i]*((float)dev->gyr_range_dps/32768.0f)*D2R;
+      tmp.acc_ms2[i]=(float)tmp.acc_raw[i]*bmi270_acc_scale(dev);
+      tmp.gyr_rads[i]=(float)tmp.gyr_raw[i]*bmi270_gyr_scale(dev);
     }
     dev->gyro_ready_seen=1;*out=tmp;return FW_OK;
 }
 
+float bmi270_acc_scale(const bmi270_dev_t *dev){return ((float)dev->acc_range_g/32768.0f)*G0;}
+float bmi270_gyr_scale(const bmi270_dev_t *dev){return ((float)dev->gyr_range_dps/32768.0f)*D2R;}
 fw_status_t bmi270_min_suspend(bmi270_dev_t *dev) {
     if(!dev)return FW_E_ARG;
     dev->configured=0;dev->suspended=0;dev->gyro_ready_seen=0;

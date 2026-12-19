@@ -42,7 +42,8 @@ typedef struct {
     bmi270_sample_t last_sample;
     fw_config_t cfg;
     bmi270_dev_t imu;
-    float window[FEATURES_WINDOW_SIZE];
+    int16_t window[FEATURES_WINDOW_SIZE]; /* Raw accelerometer X counts: 4 KB, not 8. */
+    float window_scale;                    /* m/s^2 per count of the whole window. */
     float features[FEATURES_COUNT];
     uint32_t window_fill,sample_seq,packets_ok,i2c_failures,no_data;
     uint32_t emitted_windows,emit_failures,last_window_cycles;
