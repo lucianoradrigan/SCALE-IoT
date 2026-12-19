@@ -44,6 +44,7 @@ for row in rows:
     worst = max(worst, delta)
     assert delta <= 1 / 256 + 1e-6
     assert result.inference_us == result.feature_us == 0  # Virtual time is not CPU wall time.
+    assert len(result.features) == 20 and np.allclose(np.array(result.features, np.float32), raw, rtol=1e-6, atol=1e-7)
 print(f"PASS three live MCU InferResult protobuf packets -> original DataCodec; TFLM/TFLite max_abs={worst:.9g}")
 
 ack = DataCodec.deserialize_config_ack((root / "results/ml_config_ack.pb").read_bytes())

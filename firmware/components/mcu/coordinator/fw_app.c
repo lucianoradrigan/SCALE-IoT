@@ -130,10 +130,13 @@ fw_status_t fw_app_step(fw_app_t *app){
     if(app->cfg.features_mode==2)return tx_status;
     app->window[app->window_fill++]=s.acc_ms2[0];
     if(app->window_fill!=FEATURES_WINDOW_SIZE)return tx_status;
-    uint32_t t0=fw_cpu_cycles();
+    uint32_t t0=fw_cpu_cycles();const uint64_t feature_t0=fw_time64_us();
     if(features_extract_ctx(&app->dsp,app->window,FEATURES_WINDOW_SIZE,app->cfg.fs_hz,
                         app->cfg.rpm,app->features)!=0){app->window_fill=0;return FW_E_ARG;}
     app->last_window_cycles=fw_cpu_cycles()-t0;
+    /* Device time, not cycle proxies: 0 (omitted) where time is virtual. */
+    const uint64_t feature_dt=fw_time64_us()-feature_t0;
+    const uint32_t feature_us=feature_dt>UINT32_MAX?UINT32_MAX:(uint32_t)feature_dt;
     uint8_t feat_bytes[FEATURES_COUNT*4];
     for(unsigned i=0;i<FEATURES_COUNT;i++)f32le(feat_bytes+4*i,app->features[i]);
     if(!managed||policy->publish_features) {
@@ -149,17 +152,20 @@ fw_status_t fw_app_step(fw_app_t *app){
        (app->cfg.infer||app->cfg.infer_with_context)){
         app->controller.inference_started=1;app->controller.last_inference_us=fw_time64_us();
         uint8_t fault=0;float severity=0.0f,probabilities[4]={0};uint32_t n_classes=0;
-        uint32_t infer_start=fw_cpu_cycles();
+        uint32_t infer_start=fw_cpu_cycles();const uint64_t infer_t0=fw_time64_us();
         st=app->cfg.infer_with_context?
             app->cfg.infer_with_context(app->cfg.infer_context,app->features,app->cfg.fs_hz,app->cfg.rpm,&fault,&severity,probabilities,&n_classes):
             app->cfg.infer(app->features,&fault,&severity);
         app->last_inference_cycles=fw_cpu_cycles()-infer_start;
+        const uint64_t infer_dt=fw_time64_us()-infer_t0;
+        const uint32_t inference_us=infer_dt>UINT32_MAX?UINT32_MAX:(uint32_t)infer_dt;
         if(st==FW_OK){app->inference_count++;app->last_fault_class=fault;app->last_severity=severity;}
         else app->inference_failures++;
         if(st==FW_OK&&app->cfg.infer_with_context&&n_classes>=2&&n_classes<=4&&app->cfg.wire_format==FW_WIRE_PROTOBUF) {
             uint8_t pb[FW_PROTOBUF_MAX];size_t len=0;
             st=fw_proto_infer_result(app->cfg.device_id,app->cfg.model_version,app->cfg.config_version,
-                fw_clock_epoch(&app->clock,fw_time64_us()),fault,severity,probabilities,n_classes,pb,sizeof pb,&len);
+                fw_clock_epoch(&app->clock,fw_time64_us()),fault,severity,probabilities,n_classes,
+                app->features,FEATURES_COUNT,feature_us,inference_us,pb,sizeof pb,&len);
             app->last_n_classes=n_classes;memcpy(app->last_probabilities,probabilities,n_classes*sizeof(float));
             if(st==FW_OK)st=emit_inference(app,pb,len);
             if(st==FW_OK)app->packets_ok++;else{app->emit_failures++;if(tx_status==FW_OK)tx_status=st;}

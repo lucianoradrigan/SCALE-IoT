@@ -10,6 +10,8 @@ Bounds: device identity ≤63 printable topic-safe ASCII characters, outgoing pa
 
 Fresh time synchronization occurs before version rejection; retained-message time is ignored. Equal versions are confirmed without reapplying. Incoming time and retained metadata are not fabricated by the bridge. MCU services use monotonic uint64 microseconds; original time_client remains uint32 epoch seconds.
 
+InferResult (`0x07` + protobuf) carries the class probabilities (packed field 6), severity, predicted fault, the MCU's own 20 DSP features in extraction order (packed field 12, so the server can compare them with Python) and the measured `feature_us`/`inference_us` (fields 8/9). Timings come from `fw_time64_us()` deltas around the DSP and the model invocation, never from cycle proxies: on platforms with virtual time (host, ESP32 virtual HAL) they are 0 and therefore omitted. `request_id` and `status` stay at their proto3 defaults (unsolicited sensor inference, `INFER_STATUS_OK`). With 20 features an InferResult is about 115–125 bytes, within the 256-byte bound.
+
 Legacy A5/CRC raw/features frames are retained only in explicit compatibility mode or as internal DSP diagnostics. They are not Data_2 protobuf. Transport rejects forwarding these diagnostics to the original data topic. Config protobuf identity is validated against the actual node before any configuration is applied.
 
 The gateway test passes original protobuf requests directly into C, captures actual sensor-register bytes and the corresponding committed physical values, and validates emitted MCU protobuf directly with original DataCodec. Python does not assemble the response.

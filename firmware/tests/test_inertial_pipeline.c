@@ -76,6 +76,24 @@ int main(void) {
     assert(fw_proto_config_decode(&parsed,truncated,sizeof truncated)==FW_E_ARG);
     assert(memcmp(&before,&parsed,sizeof parsed)==0);
     puts("PASS independent range changes, sign/saturation, protobuf finite-input/capacity/malformed-input specs");
+    {   /* InferResult carries device DSP features (field 12) and measured timings (8, 9). */
+        const float probs[3]={0.75f,0.25f,0.0f};float feats[FEATURES_COUNT];
+        for(unsigned i=0;i<FEATURES_COUNT;i++)feats[i]=(float)i-2.5f;
+        assert(fw_proto_infer_result("virtual-1",1,1,0,0,0.5f,probs,3,feats,FEATURES_COUNT,120,345,buf,sizeof buf,&length)==FW_OK);
+        assert(buf[0]==7);
+        size_t at=0;for(size_t i=1;i+1<length;i++)if(buf[i]==((12u<<3)|2u)&&buf[i+1]==FEATURES_COUNT*4u){at=i+2;break;}
+        assert(at&&at+FEATURES_COUNT*4u+2u==length&&memcmp(buf+at,feats,sizeof feats)==0); /* LE host. */
+        const uint8_t timing[]={8u<<3,120,9u<<3,0xd9,0x02};
+        int found=0;for(size_t i=1;i+sizeof timing<=length;i++)if(!memcmp(buf+i,timing,sizeof timing))found=1;
+        assert(found);
+        assert(fw_proto_infer_result("virtual-1",1,1,0,0,0.5f,probs,3,NULL,0,0,0,buf,sizeof buf,&length)==FW_OK);
+        for(size_t i=1;i+1<length;i++)assert(!(buf[i]==((12u<<3)|2u)&&buf[i+1]==FEATURES_COUNT*4u));
+        assert(fw_proto_infer_result("virtual-1",1,1,0,0,0.5f,probs,3,NULL,3,0,0,buf,sizeof buf,&length)==FW_E_ARG);
+        assert(fw_proto_infer_result("virtual-1",1,1,0,0,0.5f,probs,3,feats,FW_PROTO_FEATURES_MAX+1,0,0,buf,sizeof buf,&length)==FW_E_ARG);
+        feats[7]=INFINITY;
+        assert(fw_proto_infer_result("virtual-1",1,1,0,0,0.5f,probs,3,feats,FEATURES_COUNT,0,0,buf,sizeof buf,&length)==FW_E_ARG);
+        puts("PASS InferResult protobuf features/timing fields and invalid-feature rejection");
+    }
     /* Bounded malformed-input stress: failure must leave decoded state intact. */
     uint32_t fuzz=19;uint8_t random[96];
     for(unsigned run=0;run<10000;run++) {

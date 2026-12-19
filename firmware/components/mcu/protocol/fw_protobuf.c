@@ -193,18 +193,30 @@ fw_status_t fw_proto_config_decode(fw_proto_config_t *out,const uint8_t *b,size_
     *out=c;return FW_OK;
 }
 
+static void packed_floats(writer_t *w,unsigned field,const float *v,uint32_t n) {
+    varint(w,((uint64_t)field<<3)|2);varint(w,(uint64_t)n*4);
+    for(uint32_t i=0;i<n;i++){uint32_t bits;memcpy(&bits,&v[i],4);for(unsigned k=0;k<4;k++)byte(w,(uint8_t)(bits>>(8*k)));}
+}
 fw_status_t fw_proto_infer_result(const char *id,uint32_t model,uint32_t config,uint32_t epoch,
-    uint8_t fault,float severity,const float *probs,uint32_t classes,uint8_t *out,size_t cap,size_t *len) {
+    uint8_t fault,float severity,const float *probs,uint32_t classes,
+    const float *features,uint32_t n_features,uint32_t feature_us,uint32_t inference_us,
+    uint8_t *out,size_t cap,size_t *len) {
     if(!out||!len||!probs||!fw_proto_identity_valid(id)||model>INT32_MAX||config>INT32_MAX||
-       classes<2||classes>4||fault>=classes||!isfinite(severity)||severity<0||severity>1)return FW_E_ARG;
+       classes<2||classes>4||fault>=classes||!isfinite(severity)||severity<0||severity>1||
+       (n_features&&!features)||n_features>FW_PROTO_FEATURES_MAX)return FW_E_ARG;
     for(unsigned i=0;i<classes;i++)if(!isfinite(probs[i])||probs[i]<0||probs[i]>1)return FW_E_ARG;
+    for(unsigned i=0;i<n_features;i++)if(!isfinite(features[i]))return FW_E_ARG;
     writer_t w={0};byte(&w,7);identity(&w,PB_INFERRESULT_ID_DEVICE,id);
     integer(&w,PB_INFERRESULT_MODEL_VERSION,model);real(&w,PB_INFERRESULT_SEVERITY,severity);
     /* Packed repeated float, including exact zeros, preserves class order. */
-    varint(&w,((uint64_t)PB_INFERRESULT_PROBS<<3)|2);varint(&w,classes*4);
-    for(unsigned i=0;i<classes;i++){uint32_t bits;memcpy(&bits,&probs[i],4);for(unsigned k=0;k<4;k++)byte(&w,(uint8_t)(bits>>(8*k)));}
-    integer(&w,PB_INFERRESULT_PRED_FAULT,fault);integer(&w,PB_INFERRESULT_CONFIG_VERSION_APPLIED,config);
-    integer(&w,PB_INFERRESULT_TIME_CLIENT,epoch);integer(&w,PB_INFERRESULT_INPUT_KIND,2);
+    packed_floats(&w,PB_INFERRESULT_PROBS,probs,classes);
+    integer(&w,PB_INFERRESULT_PRED_FAULT,fault);
+    integer(&w,PB_INFERRESULT_FEATURE_US,feature_us);integer(&w,PB_INFERRESULT_INFERENCE_US,inference_us);
+    integer(&w,PB_INFERRESULT_CONFIG_VERSION_APPLIED,config);
+    integer(&w,PB_INFERRESULT_TIME_CLIENT,epoch);
+    /* Device-computed DSP features in extraction order, for comparison with Python. */
+    if(n_features)packed_floats(&w,PB_INFERRESULT_FEATURES,features,n_features);
+    integer(&w,PB_INFERRESULT_INPUT_KIND,2);
     return finish(&w,out,cap,len);
 }
 

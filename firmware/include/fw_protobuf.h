@@ -4,6 +4,7 @@
 #include "mcu_policy.h"
 #define FW_DEVICE_ID_MAX 63u
 #define FW_PROTOBUF_MAX 256u
+#define FW_PROTO_FEATURES_MAX 32u /* InferResult.features bound; 20 used by the DSP. */
 #define FW_WIRE_PROTOBUF 0u
 #define FW_WIRE_LEGACY 1u
 typedef struct {
@@ -24,8 +25,12 @@ fw_status_t fw_proto_config_encode(const fw_proto_config_t *,uint8_t *,size_t,si
 fw_status_t fw_proto_config_ack_policy(const char *,uint32_t,int,uint32_t,uint32_t,
     uint32_t,const fw_mcu_policy_t *,uint8_t *,size_t,size_t *);
 fw_status_t fw_proto_config_decode(fw_proto_config_t *config,const uint8_t *bytes,size_t length);
+/* InferResult (0x07 + protobuf). features/feature_us/inference_us are fields
+ * 12/8/9 of the original schema: features may be NULL when n_features==0;
+ * timings are measured device microseconds (0 = not measured, omitted). */
 fw_status_t fw_proto_infer_result(const char *identity,uint32_t model_version,uint32_t config_version,
     uint32_t epoch_s,uint8_t fault,float severity,const float *probabilities,uint32_t n_classes,
+    const float *features,uint32_t n_features,uint32_t feature_us,uint32_t inference_us,
     uint8_t *out,size_t capacity,size_t *length);
 int fw_proto_identity_valid(const char *identity);
 #endif
